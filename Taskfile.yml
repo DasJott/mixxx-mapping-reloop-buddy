@@ -14,13 +14,18 @@ tasks:
       - task --list
 
   install:
-    desc: Installs the Mapping to ~/.mixxx/controllers
+    desc: Installs the Mapping to "~/.mixxx/controllers"
     cmds:
       - mkdir -p "{{.CONTROLLER_DIR}}"
       - cp "{{.MAPPING}}" "{{.SCRIPT}}" "{{.CONTROLLER_DIR}}/"
 
   pack:
-    desc: Packs the Mapping into reloop_mixxx_mapping.7z
+    desc: Packs the Mapping into "{{.ARCHIVE}}"
+    deps: [clean]
+    cmds:
+      - 7z a -bso0 -bsp0 "{{.ARCHIVE}}" "{{.MAPPING}}" "{{.SCRIPT}}"
+
+  clean:
+    desc: Deletes "{{.ARCHIVE}}"
     cmds:
       - rm -f "{{.ARCHIVE}}"
-      - 7z a -bso0 -bsp0 "{{.ARCHIVE}}" "{{.MAPPING}}" "{{.SCRIPT}}"
