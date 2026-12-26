@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<MixxxControllerPreset mixxxVersion="2.2" schemaVersion="1">
+<MixxxControllerPreset mixxxVersion="2.5" schemaVersion="1">
     <info>
         <name>Reloop Buddy</name>
         <author>Crocodile Andy</author>
@@ -7,7 +7,7 @@
     </info>
     <controller id="Reloop">
         <scriptfiles>
-            <file filename="Reloop-Buddy_scripts.js" functionprefix="MyController"/>
+            <file filename="Reloop-Buddy-scripts.js" functionprefix="MyController"/>
         </scriptfiles>
         <controls>
             <control>
