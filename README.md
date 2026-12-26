@@ -16,8 +16,8 @@ by Andymann ("Crocodile Andy"). See [Credits](#credits).
 ## Installation
 
 1. Download these two files:
-   - `Reloop Buddy.midi.xml`
-   - `Reloop-Buddy_scripts.js`
+   - `Reloop-Buddy.midi.xml`
+   - `Reloop-Buddy-scripts.js`
 2. In Mixxx, open **Preferences → Controllers** and click
    **Open User Mapping Folder**. Copy both files into that folder.
 3. Connect the Buddy and restart Mixxx.

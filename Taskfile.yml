@@ -3,8 +3,8 @@ version: "3"
 silent: true
 
 vars:
-  MAPPING: Reloop Buddy.midi.xml
-  SCRIPT: Reloop-Buddy_scripts.js
+  MAPPING: Reloop-Buddy.midi.xml
+  SCRIPT: Reloop-Buddy-scripts.js
   ARCHIVE: reloop_mixxx_mapping.7z
   CONTROLLER_DIR: "{{.HOME}}/.mixxx/controllers"
 
