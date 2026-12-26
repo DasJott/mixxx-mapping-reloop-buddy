@@ -70,7 +70,6 @@ MyController.init = function() {
     for (i = 0; i < 8; i++) {
         MyController.padLED(0x94, 0x14 + i, 0x00);    //Pads left
         MyController.padLED(0x95, 0x14 + i, 0x00);    //Pads right
-        //MyController.padLED(0x95, 0x14 + i, 0x70);
     }
 
     midi.sendShortMsg(0x90, 0x1B, 0x00);    // Headphone-cue left
@@ -91,11 +90,7 @@ MyController.init = function() {
         engine.setValue("[QuickEffectRack1_[Channel" + deck + "]]", "enabled", 0);
     });
 
-    //----Library focussed on the right-side pane
-    //engine.setValue("[Library]", "MoveFocusForward", 1);
-    //engine.setValue("[Library]", "MoveFocusBackward", 1);
-
-    //----Zum Start das Item mit Playlists aufklappen
+    //----Expand the playlists item on startup
     engine.setValue("[Library]", "MoveDown", 1);
     engine.setValue("[Library]", "MoveDown", 1);
     engine.setValue("[Library]", "GoToItem", 1);
@@ -132,7 +127,7 @@ MyController.padsOff_Deck = function(deck){
         }
     }else if(deck == 2){
         for (var i = 0; i < 8; i++) {
-            MyController.padLED(0x95, 0x14 + i, 0x00);    //Pads left
+            MyController.padLED(0x95, 0x14 + i, 0x00);    //Pads right
         }
     }
 };
@@ -140,23 +135,14 @@ MyController.padsOff_Deck = function(deck){
 MyController.padsOff_Deck1 = function(){
     for (var i = 0; i < 8; i++) {
         MyController.padLED(0x94, 0x14 + i, 0x00);    //Pads left
-        //MyController.padLED(0x95, 0x14 + i, 0x00);    //Pads right
-        //MyController.padLED(0x95, 0x14 + i, 0x70);
     }
 };
 
 MyController.padsOff_Deck2 = function(){
     for (var i = 0; i < 8; i++) {
-        //MyController.padLED(0x94, 0x14 + i, 0x00);    //Pads left
         MyController.padLED(0x95, 0x14 + i, 0x00);    //Pads right
-        //MyController.padLED(0x95, 0x14 + i, 0x70);
     }
 };
-
-//var i;
-//for (i = 0; i < 8; i++) {
-//    engine.makeConnection("[Channel1]","hotcue_"+ (i+1).toString() +"_enabled", function(value, offset) { MyController.hcue_deck1(value, 0x14 + i); });
-//}
 
 engine.makeConnection("[Channel1]","hotcue_1_enabled", function(value, offset) { MyController.hcue_deck1(value, 0x14); });
 engine.makeConnection("[Channel1]","hotcue_2_enabled", function(value, offset) { MyController.hcue_deck1(value, 0x15); });
@@ -189,18 +175,7 @@ engine.makeConnection("[Channel2]","cue_indicator", function(value) { MyControll
 engine.makeConnection("[Channel1]","sync_enabled", function(value) { MyController.setLED(value, 0x02, "[Channel1]"); });
 engine.makeConnection("[Channel2]","sync_enabled", function(value) { MyController.setLED(value, 0x02, "[Channel2]"); });
 
-/*
-engine.makeConnection("[Channel1]","play", function(index, value) { MyController.setPlayState(0, value); });
-engine.makeConnection("[Channel2]","play", function(index, value) { MyController.setPlayState(1, value); });
-*/
-/*
-MyController.setPlayState = function(index, value){
-    MyController.playState[index] = value;
-};
-*/
-
 MyController.starsDown = function(midichan, control, value, status, group){
-    /*engine.setValue("[Library]", "track_color_prev", 1.0);*/
     MyController.trigger(MyController.lastDeckLoaded, "stars_down");
 };
 MyController.starsUp = function(midichan, control, value, status, group){
@@ -220,14 +195,6 @@ MyController.starsDeck = function(midichan, control, value, status, group){
     }else if(value==127){
         MyController.trigger(group, "stars_down");
     }
-    //MyController.trigger(MyController.lastDeckLoaded, "stars_up");
-};
-
-MyController.resetColor = function(midichan, control, value, status, group){
-    //track_color_prev
-    //track_color_next
-    //engine.setValue(group, "track_color", -1.0);
-
 };
 
 MyController.setColor = function(midichan, control, value, status, group){
@@ -237,7 +204,7 @@ MyController.setColor = function(midichan, control, value, status, group){
         MyController.padLED(midiID, 0x14 + i, 0x00);    //Pads OFF
     }
     if(value == 127){
-        previousMode = MyController.mode[deck-1]; //Eine Variable: Hickhack bei gleichzeitiger Verwendung auf beiden Decks
+        previousMode = MyController.mode[deck-1]; // Only one variable: conflicts if used on both decks at once
         MyController.mode[deck-1] = MODE_SETCOLOR;
         MyController.padLED(midiID, 0x14 + 0, RED);
         MyController.padLED(midiID, 0x14 + 1, GREEN);
@@ -247,17 +214,6 @@ MyController.setColor = function(midichan, control, value, status, group){
         MyController.padLED(midiID, 0x14 + 4, BLUE);
         MyController.padLED(midiID, 0x14 + 6, WHITE);
         MyController.padLED(midiID, 0x14 + 7, WHITE);
-        /*
-
-        const GREEN = 0x7C;
-        const WHITE = 0x7F;
-        const PINK = 0x72;
-        const VIOLET = 0x73;
-        const ORANGE = 0x74;
-        const LIGHTGREEN = 0x78;
-        const RED = 0x70;
-        const BLUE = 0x67 / 0x6B
-        */
     }else if(value == 0){
         MyController.mode[deck-1] = previousMode;
         MyController.updateDecksAfterModeChange(group);
@@ -289,9 +245,8 @@ MyController.loadTrack = function(midichan, control, value, status, group){
     engine.setValue(group, "LoadSelectedTrack", 1 );
     MyController.lastDeckLoaded = group;
 
-    // PFL fuer das Deck aktivieren
+    // Enable PFL for the deck
     midi.sendShortMsg(0x90 + deck-1, 0x1B, 0x7F);    // Headphone-cue left
-    // midi.sendShortMsg(0x91 + deck-1, 0x1B, 0x7F);    // Headphone-cue right
 
     engine.setParameter("[Channel" + deck.toString() +"]", "pfl", 1);
 
@@ -299,12 +254,6 @@ MyController.loadTrack = function(midichan, control, value, status, group){
 
 MyController.previewLoadAndPlay = function(midichan, control, value, status, group){
     if(value == 127){
-        // var isPlaying = engine.getValue(group,"play",1);
-        //if(isPlaying==0){
-        //    engine.setValue(group, "LoadSelectedTrackAndPlay", 1);
-        //}else{
-        //    engine.setValue(group, "stop", 1);
-        //}
         engine.setValue(group, "LoadSelectedTrackAndPlay", 1);
     }else{
         engine.setValue(group, "stop", 1);
@@ -355,7 +304,7 @@ MyController.endModeSelect = function(group) {
 };
 
 MyController.updateDecksAfterModeChange = function(group){
-    //----Decks updaten
+    //----Update decks
     var deck = script.deckFromGroup(group);
     var mode = MyController.mode[deck-1];
     if (mode === MODE_AUTOLOOP || mode === MODE_BOUNCELOOP) {
@@ -411,7 +360,7 @@ MyController.hcue_deck1 = function (value, offset) {
     var col = WHITE;
     //Check if we want them illuminated or not and set the
     //relative brightness
-    state_full = value ? /*0x7F*/ col : 0x00;
+    state_full = value ? col : 0x00;
 
     //send the commands
     MyController.padLED(0x94, offset, state_full);
@@ -430,7 +379,7 @@ MyController.hcue_deck2 = function (value, offset) {
     var col = WHITE;
     //Check if we want them illuminated or not and set the
     //relative brightness
-    state_full = value ? /*0x7F*/ col : 0x00;
+    state_full = value ? col : 0x00;
 
     //send the commands
     MyController.padLED(0x95, offset, state_full);
@@ -467,13 +416,7 @@ MyController.moveToLibraryPane = function(midichan, control, value, status, grou
     if(value == 127){
         //----Left pane
         engine.setValue("[Library]", "MoveFocusBackward", 1);
-        //engine.setValue("[Library]", "MoveFocus", -1);
-    }else if(value == 0){
-        //----Right pane
-        //engine.setValue("[Library]", "MoveFocusForward", 1);
-        //engine.setValue("[Library]", "MoveFocus", 1);
     }
-
 };
 
 MyController.isPress = function(status, value) {
@@ -852,11 +795,11 @@ MyController._hotcue_playstop = function(midichan, value, group, hotcue){
     var tmpMode = MyController.mode[deck-1];
 
     if(midichan == 4){
-        // Links
+        // Left
         tmpOrientation = 0;
         tmpVolume = engine.getParameter("[Channel1]","volume");
     }else if(midichan == 5){
-        // Rechts
+        // Right
         tmpOrientation = 2;
         tmpVolume = engine.getParameter("[Channel2]","volume");
     }
@@ -889,25 +832,19 @@ MyController._hotcue_playstop = function(midichan, value, group, hotcue){
                 //PINK
                 engine.setParameter(group, "track_color", 0xFF00FF);
             }else if(hotcue == 4){
-                //ORA
+                //ORANGE
                 engine.setParameter(group, "track_color", 0xFF9900);
             }else if(hotcue == 5){
-                //Col DOWN
-                //engine.setParameter(group, "track_color_prev", 1.0);
-
                 //BLUE
                 engine.setParameter(group, "track_color", 0x0000FF);
             }else if(hotcue == 6){
-                //Col UP
-                //engine.setParameter(group, "track_color_next", 1.0);
-
-                //Col OFF
+                //NO COLOR
                 engine.setParameter(group, "track_color", -1);
             }else if(hotcue == 7){
-                //Col OFF
+                //Previous color
                 engine.setParameter("[Library]", "track_color_prev", 1);
             }else if(hotcue == 8){
-                //Col OFF
+                //Next color
                 engine.setParameter("[Library]", "track_color_next", 1);
             }
 
@@ -924,35 +861,27 @@ MyController._hotcue_playstop = function(midichan, value, group, hotcue){
 // Pitch slider rate change, MSB (Most significant bits in 14bit mode, or directly the value in 7bit)
 MyController.deckRateMsb = function(midichan, control, value, status, group) {
 
-    //var invertval = 127-value;
     var deck = script.deckFromGroup(group);
     //Calculating this always, or else the first time will not work
     //(which is precisely when the controller reports the initial positions)
     MyController.pitchMsbValue[deck - 1] = value;
-    //if (MyController.pitch14bitMode === false) {
-    //    engine.setValue(group, "rate", script.midiPitch(0,invertval, status));
-    //}
 };
 
 // Pitch slider rate change, LSB (Least significant bits in 14bit mode, not called in 7bit)
 MyController.deckRateLsb = function(midichan, control, value, status, group) {
-        var invertval = 127-value;
         var deck = script.deckFromGroup(group);
         var msbval = MyController.pitchMsbValue[deck - 1];
-        //MyController.pitch14bitMode = true;
-        // engine.setValue(group, "rate", script.midiPitch(invertval,msbval,/*0xE0*/ status));
-        var xvalue = (msbval << 7) | value;// invertval;
+        var xvalue = (msbval << 7) | value;
         var xrate = (512-xvalue) / 512;
         engine.setValue(group, "rate", xrate);
 };
 
 MyController.toggleLoop = function(midichan, control, value, status, group){
-    // beatloop_activate
     var deck = script.deckFromGroup(group);
 
     var loopActive = engine.getValue(group, "loop_enabled");
 
-    //---Maybe 'someone' cvhanged 'something' via the GUI
+    //---Maybe 'someone' changed 'something' via the GUI
     MyController.loopState[deck -1]= loopActive;
 
    if(value == 127){
@@ -967,7 +896,6 @@ MyController.toggleLoop = function(midichan, control, value, status, group){
 };
 
 MyController.setLoopsize = function(midichan, control, value, status, group){
-    // [Channel1],loop_double
     var deck = script.deckFromGroup(group);
 
     if(value == 127){ //CounterClockWise
@@ -1037,7 +965,5 @@ MyController.scratchWheelB = function (midichan, control, value, status, group) 
 MyController.addAutoDJ = function (midichan, control, value, status, group) {
     if (value > 64) {
         engine.setValue("[Library]", "AutoDjAddBottom", 1);
-    } else {
-        //NOP
     }
 };
