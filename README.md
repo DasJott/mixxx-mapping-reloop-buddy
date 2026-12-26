@@ -26,6 +26,15 @@ by Andymann ("Crocodile Andy"). See [Credits](#credits).
 
 When updating, always replace both files and restart Mixxx.
 
+### Installing with Task (Linux)
+
+If you have cloned this repository and have [Task](https://taskfile.dev)
+installed, `task install` copies both files to `~/.mixxx/controllers`.
+
+**Flatpak:** this only works if Mixxx has access to your home folder, which you
+can grant with [Flatseal](https://flathub.org/apps/com.github.tchx84.Flatseal).
+Without that access the command still succeeds, but Mixxx does not see the files.
+
 ## Controls
 
 ### Decks

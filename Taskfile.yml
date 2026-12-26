@@ -1,0 +1,26 @@
+version: "3"
+
+silent: true
+
+vars:
+  MAPPING: Reloop Buddy.midi.xml
+  SCRIPT: Reloop-Buddy_scripts.js
+  ARCHIVE: reloop_mixxx_mapping.7z
+  CONTROLLER_DIR: "{{.HOME}}/.mixxx/controllers"
+
+tasks:
+  default:
+    cmds:
+      - task --list
+
+  install:
+    desc: Installiert das Mapping nach ~/.mixxx/controllers
+    cmds:
+      - mkdir -p "{{.CONTROLLER_DIR}}"
+      - cp "{{.MAPPING}}" "{{.SCRIPT}}" "{{.CONTROLLER_DIR}}/"
+
+  pack:
+    desc: Packt das Mapping in reloop_mixxx_mapping.7z
+    cmds:
+      - rm -f "{{.ARCHIVE}}"
+      - 7z a -bso0 -bsp0 "{{.ARCHIVE}}" "{{.MAPPING}}" "{{.SCRIPT}}"
