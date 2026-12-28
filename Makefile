@@ -1,7 +1,6 @@
 MAPPING := Reloop-Buddy.midi.xml
 SCRIPT := Reloop-Buddy-scripts.js
 ARCHIVE := reloop_mixxx_mapping.7z
-CONTROLLER_DIR := $(HOME)/.mixxx/controllers
 
 .SILENT:
 .PHONY: help install pack clean
@@ -9,13 +8,12 @@ CONTROLLER_DIR := $(HOME)/.mixxx/controllers
 
 help:
 	echo "Targets:"
-	echo "  install  Installs the Mapping to ~/.mixxx/controllers"
+	echo "  install  Installs the Mapping into the Mixxx user folder"
 	echo "  pack     Packs the Mapping into $(ARCHIVE)"
 	echo "  clean    Deletes $(ARCHIVE)"
 
 install:
-	mkdir -p "$(CONTROLLER_DIR)"
-	cp "$(MAPPING)" "$(SCRIPT)" "$(CONTROLLER_DIR)/"
+	sh install.sh
 
 pack: clean
 	7z a -bso0 -bsp0 "$(ARCHIVE)" "$(MAPPING)" "$(SCRIPT)"
