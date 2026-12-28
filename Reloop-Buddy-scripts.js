@@ -60,7 +60,7 @@ MyController.trigger = function(group, key) {
     engine.setValue(group, key, 0);
 };
 
-MyController.version = "2026-12-26.12";
+MyController.version = "2026-12-28.1";
 MyController.init = function() {
     console.log("Reloop Buddy mapping version " + MyController.version);
 
@@ -182,9 +182,9 @@ MyController.starsUp = function(midichan, control, value, status, group){
     MyController.trigger(MyController.lastDeckLoaded, "stars_up");
 };
 
-// Make PFL Control a little less aggressive
+// Headphone volume: the full knob range goes from silent to 100 % (unity gain)
 MyController.headGain = function(midichan, control, value, status, group){
-    engine.setValue("[Master]", "headGain", value/666);
+    engine.setValue("[Master]", "headGain", value/127);
 };
 
 MyController.starsDeck = function(midichan, control, value, status, group){
