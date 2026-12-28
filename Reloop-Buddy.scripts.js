@@ -1,6 +1,6 @@
 // ****************************************************************************
 // * Mixxx mapping script file for the Reloop Buddy.
-// * Author: Crocodile Andy
+// * Authors: Crocodile Andy, DasJott
 // * Based on the script for the Hercules DJControl Starlight by DJ Phatso
 // * (version 1.0, March 2019)
 // *

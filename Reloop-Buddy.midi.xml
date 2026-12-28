@@ -2,7 +2,7 @@
 <MixxxControllerPreset mixxxVersion="2.5" schemaVersion="1">
     <info>
         <name>Reloop Buddy</name>
-        <author>Crocodile Andy</author>
+        <author>Crocodile Andy, DasJott</author>
         <description>MIDI Preset for Reloop Buddy</description>
     </info>
     <controller id="Reloop">
