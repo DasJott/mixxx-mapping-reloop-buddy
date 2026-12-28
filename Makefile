@@ -1,5 +1,5 @@
 MAPPING := Reloop-Buddy.midi.xml
-SCRIPT := Reloop-Buddy-scripts.js
+SCRIPT := Reloop-Buddy.scripts.js
 ARCHIVE := reloop_mixxx_mapping.7z
 
 .SILENT:

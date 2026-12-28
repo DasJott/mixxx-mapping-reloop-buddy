@@ -7,7 +7,7 @@
     </info>
     <controller id="Reloop">
         <scriptfiles>
-            <file filename="Reloop-Buddy-scripts.js" functionprefix="MyController"/>
+            <file filename="Reloop-Buddy.scripts.js" functionprefix="MyController"/>
         </scriptfiles>
         <controls>
             <control>

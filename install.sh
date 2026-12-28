@@ -6,7 +6,7 @@ cd "$(dirname "$0")"
 found=0
 install_to() {
 	mkdir -p "$1/controllers"
-	cp Reloop-Buddy.midi.xml Reloop-Buddy-scripts.js "$1/controllers/"
+	cp Reloop-Buddy.midi.xml Reloop-Buddy.scripts.js "$1/controllers/"
 	echo "Installed to $1/controllers"
 	found=1
 }
