@@ -6,6 +6,7 @@ vars:
   MAPPING: Reloop-Buddy.midi.xml
   SCRIPT: Reloop-Buddy.scripts.js
   ARCHIVE: reloop_mixxx_mapping.7z
+  TMPDIR: tmp
 
 tasks:
   default:
@@ -18,12 +19,13 @@ tasks:
       - sh install.sh
 
   pack:
-    desc: Packs the Mapping into "{{.ARCHIVE}}"
+    desc: Packs the Mapping into "{{.TMPDIR}}/{{.ARCHIVE}}"
     deps: [clean]
     cmds:
-      - 7z a -bso0 -bsp0 "{{.ARCHIVE}}" "{{.MAPPING}}" "{{.SCRIPT}}"
+      - mkdir -p "{{.TMPDIR}}"
+      - 7z a -bso0 -bsp0 "{{.TMPDIR}}/{{.ARCHIVE}}" "{{.MAPPING}}" "{{.SCRIPT}}"
 
   clean:
-    desc: Deletes "{{.ARCHIVE}}"
+    desc: Deletes "{{.TMPDIR}}/{{.ARCHIVE}}"
     cmds:
-      - rm -f "{{.ARCHIVE}}"
+      - rm -f "{{.TMPDIR}}/{{.ARCHIVE}}"

@@ -1,6 +1,7 @@
 MAPPING := Reloop-Buddy.midi.xml
 SCRIPT := Reloop-Buddy.scripts.js
 ARCHIVE := reloop_mixxx_mapping.7z
+TMPDIR := tmp
 
 .SILENT:
 .PHONY: help install pack clean
@@ -16,7 +17,8 @@ install:
 	sh install.sh
 
 pack: clean
-	7z a -bso0 -bsp0 "$(ARCHIVE)" "$(MAPPING)" "$(SCRIPT)"
+	mkdir -p "$(TMPDIR)"
+	7z a -bso0 -bsp0 "$(TMPDIR)/$(ARCHIVE)" "$(MAPPING)" "$(SCRIPT)"
 
 clean:
-	rm -f "$(ARCHIVE)"
+	rm -f "$(TMPDIR)/$(ARCHIVE)"
