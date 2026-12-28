@@ -1,1866 +1,1627 @@
-<?xml version='1.0' encoding='utf-8'?>
+<?xml version="1.0" encoding="utf-8"?>
 <MixxxControllerPreset mixxxVersion="2.5" schemaVersion="1">
-    <info>
-        <name>Reloop Buddy</name>
-        <author>Crocodile Andy, DasJott</author>
-        <description>MIDI Preset for Reloop Buddy</description>
-    </info>
-    <controller id="Reloop">
-        <scriptfiles>
-            <file filename="Reloop-Buddy.scripts.js" functionprefix="MyController"/>
-        </scriptfiles>
-        <controls>
-            <control>
-                <group>[Channel1]</group>
-                <key>MyController.playpause</key>
-                <description>MIDI Learned from 2 messages.</description>
-                <status>0x80</status>
-                <midino>0x00</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel2]</group>
-                <key>MyController.playpause</key>
-                <description>MIDI Learned from 2 messages.</description>
-                <status>0x81</status>
-                <midino>0x00</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[QuickEffectRack1_[Channel1]]</group>
-                <key>MyController.fxSwitch</key>
-                <description>FX paddle</description>
-                <status>0x88</status>
-                <midino>0x00</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[QuickEffectRack1_[Channel2]]</group>
-                <key>MyController.fxSwitch</key>
-                <description>FX paddle</description>
-                <status>0x89</status>
-                <midino>0x00</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel1]</group>
-                <key>MyController.playpause</key>
-                <description>MIDI Learned from 2 messages.</description>
-                <status>0x90</status>
-                <midino>0x00</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel2]</group>
-                <key>MyController.playpause</key>
-                <description>MIDI Learned from 2 messages.</description>
-                <status>0x91</status>
-                <midino>0x00</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[QuickEffectRack1_[Channel1]]</group>
-                <key>MyController.fxSwitch</key>
-                <description>FX paddle</description>
-                <status>0x98</status>
-                <midino>0x00</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[QuickEffectRack1_[Channel2]]</group>
-                <key>MyController.fxSwitch</key>
-                <description>FX paddle</description>
-                <status>0x99</status>
-                <midino>0x00</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[QuickEffectRack1]</group>
-                <key>MyController.fxParam</key>
-                <description>FX PARAM knob (effect of both decks)</description>
-                <status>0xB8</status>
-                <midino>0x00</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[QuickEffectRack1]</group>
-                <key>MyController.fxParam</key>
-                <description>FX PARAM knob (effect of both decks)</description>
-                <status>0xB9</status>
-                <midino>0x00</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Library]</group>
-                <key>MyController.moveVertical</key>
-                <description>MIDI Learned from 220 messages.</description>
-                <status>0xBE</status>
-                <midino>0x00</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Library]</group>
-                <key>MyController.moveVertical</key>
-                <description>Twist with Shift-Button.</description>
-                <status>0xBE</status>
-                <midino>0x78</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel1]</group>
-                <key>MyController.cueButton</key>
-                <description>CUE button</description>
-                <status>0x80</status>
-                <midino>0x01</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel2]</group>
-                <key>MyController.cueButton</key>
-                <description>CUE button</description>
-                <status>0x81</status>
-                <midino>0x01</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel1]</group>
-                <key>MyController.cueButton</key>
-                <description>CUE button</description>
-                <status>0x90</status>
-                <midino>0x01</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel2]</group>
-                <key>MyController.cueButton</key>
-                <description>CUE button</description>
-                <status>0x91</status>
-                <midino>0x01</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel1]</group>
-                <key>MyController.syncButton</key>
-                <description>SYNC button</description>
-                <status>0x80</status>
-                <midino>0x02</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel1]</group>
-                <key>MyController.syncButton</key>
-                <description>SYNC button</description>
-                <status>0x90</status>
-                <midino>0x02</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel2]</group>
-                <key>MyController.syncButton</key>
-                <description>SYNC button</description>
-                <status>0x81</status>
-                <midino>0x02</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel2]</group>
-                <key>MyController.syncButton</key>
-                <description>SYNC button</description>
-                <status>0x91</status>
-                <midino>0x02</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel1]</group>
-                <key>MyController.loadTrack</key>
-                <description>MIDI Learned from 2 messages.</description>
-                <status>0x9E</status>
-                <midino>0x02</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel2]</group>
-                <key>MyController.loadTrack</key>
-                <description>MIDI Learned from 2 messages.</description>
-                <status>0x9E</status>
-                <midino>0x03</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[QuickEffectRack1_[Channel1]]</group>
-                <key>MyController.fxSelectPrev</key>
-                <description>FX SELECT (effect of both decks)</description>
-                <status>0x98</status>
-                <midino>0x05</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel1]</group>
-                <key>MyController.wheelTouchA</key>
-                <description>Deck A.</description>
-                <status>0x80</status>
-                <midino>0x06</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel2]</group>
-                <key>MyController.wheelTouchB</key>
-                <description>Deck B.</description>
-                <status>0x81</status>
-                <midino>0x06</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Library]</group>
-                <key>MyController.moveToLibraryPane</key>
-                <description>Library scrollwheel press release.</description>
-                <status>0x8E</status>
-                <midino>0x06</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel1]</group>
-                <key>MyController.wheelTouchA</key>
-                <description>Deck A.</description>
-                <status>0x90</status>
-                <midino>0x06</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel2]</group>
-                <key>MyController.wheelTouchB</key>
-                <description>Deck B.</description>
-                <status>0x91</status>
-                <midino>0x06</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[QuickEffectRack1_[Channel1]]</group>
-                <key>MyController.fxSelectNext</key>
-                <description>FX SELECT (effect of both decks)</description>
-                <status>0x99</status>
-                <midino>0x06</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Library]</group>
-                <key>MyController.moveToLibraryPane</key>
-                <description>Library scrollwheel press down.</description>
-                <status>0x9E</status>
-                <midino>0x06</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel1]</group>
-                <key>MyController.scratchWheelA</key>
-                <description>Deck A.</description>
-                <status>0xB0</status>
-                <midino>0x06</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel2]</group>
-                <key>MyController.scratchWheelB</key>
-                <description>Deck B.</description>
-                <status>0xB1</status>
-                <midino>0x06</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Master]</group>
-                <key>crossfader</key>
-                <description>MIDI Learned from 3 messages.</description>
-                <status>0xBE</status>
-                <midino>0x08</midino>
-                <options>
-                    <normal/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel1]</group>
-                <key>MyController.deckRateMsb</key>
-                <description>MIDI Learned from 30 messages.</description>
-                <status>0xB0</status>
-                <midino>0x09</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel2]</group>
-                <key>MyController.deckRateMsb</key>
-                <description>MIDI Learned from 30 messages.</description>
-                <status>0xB1</status>
-                <midino>0x09</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[QuickEffectRack1_[Channel2]]</group>
-                <key>MyController.fxSelectPrev</key>
-                <description>FX select (filter of both decks)</description>
-                <status>0x99</status>
-                <midino>0x0B</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[QuickEffectRack1_[Channel2]]</group>
-                <key>MyController.fxSelectNext</key>
-                <description>FX select (filter of both decks)</description>
-                <status>0x99</status>
-                <midino>0x0C</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Master]</group>
-                <key>MyController.headGain</key>
-                <description>MIDI Learned from 8 messages.</description>
-                <status>0xBE</status>
-                <midino>0x0C</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Master]</group>
-                <key>headMix</key>
-                <description>MIDI Learned from 5 messages.</description>
-                <status>0xBE</status>
-                <midino>0x0D</midino>
-                <options>
-                    <normal/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel1]</group>
-                <key>MyController.hotcue_1</key>
-                <description>uku 123</description>
-                <status>0x84</status>
-                <midino>0x14</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel2]</group>
-                <key>MyController.hotcue_1</key>
-                <description>uku 123</description>
-                <status>0x85</status>
-                <midino>0x14</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel1]</group>
-                <key>MyController.hotcue_1</key>
-                <description>uku 456</description>
-                <status>0x94</status>
-                <midino>0x14</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel2]</group>
-                <key>MyController.hotcue_1</key>
-                <description>uku 456</description>
-                <status>0x95</status>
-                <midino>0x14</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel1]</group>
-                <key>MyController.hotcue_2</key>
-                <description>uku 123</description>
-                <status>0x84</status>
-                <midino>0x15</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel2]</group>
-                <key>MyController.hotcue_2</key>
-                <description>uku 123</description>
-                <status>0x85</status>
-                <midino>0x15</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel1]</group>
-                <key>MyController.hotcue_2</key>
-                <description>uku 456</description>
-                <status>0x94</status>
-                <midino>0x15</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel2]</group>
-                <key>MyController.hotcue_2</key>
-                <description>uku 456</description>
-                <status>0x95</status>
-                <midino>0x15</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel1]</group>
-                <key>MyController.hotcue_3</key>
-                <description>uku 123</description>
-                <status>0x84</status>
-                <midino>0x16</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel2]</group>
-                <key>MyController.hotcue_3</key>
-                <description>uku 123</description>
-                <status>0x85</status>
-                <midino>0x16</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel1]</group>
-                <key>MyController.hotcue_3</key>
-                <description>uku 456</description>
-                <status>0x94</status>
-                <midino>0x16</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel2]</group>
-                <key>MyController.hotcue_3</key>
-                <description>uku 456</description>
-                <status>0x95</status>
-                <midino>0x16</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel1]</group>
-                <key>MyController.hotcue_4</key>
-                <description>uku 123</description>
-                <status>0x84</status>
-                <midino>0x17</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel2]</group>
-                <key>MyController.hotcue_4</key>
-                <description>uku 123</description>
-                <status>0x85</status>
-                <midino>0x17</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel1]</group>
-                <key>MyController.hotcue_4</key>
-                <description>uku 456</description>
-                <status>0x94</status>
-                <midino>0x17</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel2]</group>
-                <key>MyController.hotcue_4</key>
-                <description>uku 456</description>
-                <status>0x95</status>
-                <midino>0x17</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[EqualizerRack1_[Channel1]_Effect1]</group>
-                <key>parameter3</key>
-                <description>MIDI Learned from 12 messages.</description>
-                <status>0xB0</status>
-                <midino>0x17</midino>
-                <options>
-                    <normal/>
-                </options>
-            </control>
-            <control>
-                <group>[EqualizerRack1_[Channel2]_Effect1]</group>
-                <key>parameter3</key>
-                <description>MIDI Learned from 18 messages.</description>
-                <status>0xB1</status>
-                <midino>0x17</midino>
-                <options>
-                    <normal/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel1]</group>
-                <key>MyController.hotcue_5</key>
-                <description>uku 123</description>
-                <status>0x84</status>
-                <midino>0x18</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel2]</group>
-                <key>MyController.hotcue_5</key>
-                <description>uku 123</description>
-                <status>0x85</status>
-                <midino>0x18</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel1]</group>
-                <key>MyController.hotcue_5</key>
-                <description>uku 456</description>
-                <status>0x94</status>
-                <midino>0x18</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel2]</group>
-                <key>MyController.hotcue_5</key>
-                <description>uku 456</description>
-                <status>0x95</status>
-                <midino>0x18</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel1]</group>
-                <key>MyController.hotcue_6</key>
-                <description>uku 123</description>
-                <status>0x84</status>
-                <midino>0x19</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel2]</group>
-                <key>MyController.hotcue_6</key>
-                <description>uku 123</description>
-                <status>0x85</status>
-                <midino>0x19</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel1]</group>
-                <key>MyController.hotcue_6</key>
-                <description>uku 456</description>
-                <status>0x94</status>
-                <midino>0x19</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel2]</group>
-                <key>MyController.hotcue_6</key>
-                <description>uku 456</description>
-                <status>0x95</status>
-                <midino>0x19</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[EqualizerRack1_[Channel1]_Effect1]</group>
-                <key>parameter1</key>
-                <description>LOW knob</description>
-                <status>0xB0</status>
-                <midino>0x19</midino>
-                <options>
-                    <normal/>
-                </options>
-            </control>
-            <control>
-                <group>[EqualizerRack1_[Channel2]_Effect1]</group>
-                <key>parameter1</key>
-                <description>LOW knob</description>
-                <status>0xB1</status>
-                <midino>0x19</midino>
-                <options>
-                    <normal/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel1]</group>
-                <key>MyController.hotcue_7</key>
-                <description>uku 123</description>
-                <status>0x84</status>
-                <midino>0x1A</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel2]</group>
-                <key>MyController.hotcue_7</key>
-                <description>uku 123</description>
-                <status>0x85</status>
-                <midino>0x1A</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel1]</group>
-                <key>MyController.hotcue_7</key>
-                <description>uku 123</description>
-                <status>0x94</status>
-                <midino>0x1A</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel2]</group>
-                <key>MyController.hotcue_7</key>
-                <description>uku 123</description>
-                <status>0x95</status>
-                <midino>0x1A</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[QuickEffectRack1_[Channel1]]</group>
-                <key>super1</key>
-                <description>FILTER knob</description>
-                <status>0xB0</status>
-                <midino>0x1A</midino>
-                <options>
-                    <normal/>
-                </options>
-            </control>
-            <control>
-                <group>[QuickEffectRack1_[Channel2]]</group>
-                <key>super1</key>
-                <description>FILTER knob</description>
-                <status>0xB1</status>
-                <midino>0x1A</midino>
-                <options>
-                    <normal/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel1]</group>
-                <key>pfl</key>
-                <description>MIDI Learned from 2 messages.</description>
-                <status>0x80</status>
-                <midino>0x1B</midino>
-                <options>
-                    <normal/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel2]</group>
-                <key>pfl</key>
-                <description>MIDI Learned from 2 messages.</description>
-                <status>0x81</status>
-                <midino>0x1B</midino>
-                <options>
-                    <normal/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel1]</group>
-                <key>MyController.hotcue_8</key>
-                <description>uku 123</description>
-                <status>0x84</status>
-                <midino>0x1B</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel2]</group>
-                <key>MyController.hotcue_8</key>
-                <description>uku 123</description>
-                <status>0x85</status>
-                <midino>0x1B</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel1]</group>
-                <key>pfl</key>
-                <description>MIDI Learned from 2 messages.</description>
-                <status>0x90</status>
-                <midino>0x1B</midino>
-                <options>
-                    <normal/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel2]</group>
-                <key>pfl</key>
-                <description>MIDI Learned from 2 messages.</description>
-                <status>0x91</status>
-                <midino>0x1B</midino>
-                <options>
-                    <normal/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel1]</group>
-                <key>MyController.hotcue_8</key>
-                <description>uku 456</description>
-                <status>0x94</status>
-                <midino>0x1B</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel2]</group>
-                <key>MyController.hotcue_8</key>
-                <description>uku 456</description>
-                <status>0x95</status>
-                <midino>0x1B</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel1]</group>
-                <key>MyController.hotcue_setclear_1</key>
-                <description>uku 123</description>
-                <status>0x84</status>
-                <midino>0x1C</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel2]</group>
-                <key>MyController.hotcue_setclear_1</key>
-                <description>uku 123</description>
-                <status>0x85</status>
-                <midino>0x1C</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel1]</group>
-                <key>MyController.hotcue_setclear_1</key>
-                <description>uku 456</description>
-                <status>0x94</status>
-                <midino>0x1C</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel2]</group>
-                <key>MyController.hotcue_setclear_1</key>
-                <description>uku 456</description>
-                <status>0x95</status>
-                <midino>0x1C</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel1]</group>
-                <key>volume</key>
-                <description>MIDI Learned from 220 messages.</description>
-                <status>0xB0</status>
-                <midino>0x1C</midino>
-                <options>
-                    <normal/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel2]</group>
-                <key>volume</key>
-                <description>MIDI Learned from 217 messages.</description>
-                <status>0xB1</status>
-                <midino>0x1C</midino>
-                <options>
-                    <normal/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel1]</group>
-                <key>MyController.hotcue_setclear_2</key>
-                <description>uku 123</description>
-                <status>0x84</status>
-                <midino>0x1D</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel2]</group>
-                <key>MyController.hotcue_setclear_2</key>
-                <description>uku 123</description>
-                <status>0x85</status>
-                <midino>0x1D</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel1]</group>
-                <key>MyController.hotcue_setclear_2</key>
-                <description>uku 456</description>
-                <status>0x94</status>
-                <midino>0x1D</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel2]</group>
-                <key>MyController.hotcue_setclear_2</key>
-                <description>uku 456</description>
-                <status>0x95</status>
-                <midino>0x1D</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel1]</group>
-                <key>MyController.hotcue_setclear_3</key>
-                <description>uku 123</description>
-                <status>0x84</status>
-                <midino>0x1E</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel2]</group>
-                <key>MyController.hotcue_setclear_3</key>
-                <description>uku 123</description>
-                <status>0x85</status>
-                <midino>0x1E</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel1]</group>
-                <key>MyController.hotcue_setclear_3</key>
-                <description>uku 456</description>
-                <status>0x94</status>
-                <midino>0x1E</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel2]</group>
-                <key>MyController.hotcue_setclear_3</key>
-                <description>uku 456</description>
-                <status>0x95</status>
-                <midino>0x1E</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel1]</group>
-                <key>MyController.hotcue_setclear_4</key>
-                <description>uku 123</description>
-                <status>0x84</status>
-                <midino>0x1F</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel2]</group>
-                <key>MyController.hotcue_setclear_4</key>
-                <description>uku 123</description>
-                <status>0x85</status>
-                <midino>0x1F</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel1]</group>
-                <key>MyController.hotcue_setclear_4</key>
-                <description>uku 456</description>
-                <status>0x94</status>
-                <midino>0x1F</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel2]</group>
-                <key>MyController.hotcue_setclear_4</key>
-                <description>uku 456</description>
-                <status>0x95</status>
-                <midino>0x1F</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel1]</group>
-                <key>MyController.hotcue_setclear_5</key>
-                <description>uku 123</description>
-                <status>0x84</status>
-                <midino>0x20</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel2]</group>
-                <key>MyController.hotcue_setclear_5</key>
-                <description>uku 123</description>
-                <status>0x85</status>
-                <midino>0x20</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel1]</group>
-                <key>MyController.toggleMode</key>
-                <description>Mode-Button.</description>
-                <status>0x90</status>
-                <midino>0x20</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel2]</group>
-                <key>MyController.toggleMode</key>
-                <description>Mode-Button.</description>
-                <status>0x91</status>
-                <midino>0x20</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel1]</group>
-                <key>MyController.hotcue_setclear_5</key>
-                <description>uku 456</description>
-                <status>0x94</status>
-                <midino>0x20</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel2]</group>
-                <key>MyController.hotcue_setclear_5</key>
-                <description>uku 456</description>
-                <status>0x95</status>
-                <midino>0x20</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel1]</group>
-                <key>MyController.hotcue_setclear_6</key>
-                <description>uku 123</description>
-                <status>0x84</status>
-                <midino>0x21</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel2]</group>
-                <key>MyController.hotcue_setclear_6</key>
-                <description>uku 123</description>
-                <status>0x85</status>
-                <midino>0x21</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel1]</group>
-                <key>MyController.hotcue_setclear_6</key>
-                <description>uku 456</description>
-                <status>0x94</status>
-                <midino>0x21</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel2]</group>
-                <key>MyController.hotcue_setclear_6</key>
-                <description>uku 456</description>
-                <status>0x95</status>
-                <midino>0x21</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel1]</group>
-                <key>MyController.starsDeck</key>
-                <description>Affects the Deck</description>
-                <status>0xB0</status>
-                <midino>0x21</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel2]</group>
-                <key>MyController.starsDeck</key>
-                <description>Affects the Deck</description>
-                <status>0xB1</status>
-                <midino>0x21</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel1]</group>
-                <key>MyController.hotcue_setclear_7</key>
-                <description>uku 123</description>
-                <status>0x84</status>
-                <midino>0x22</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel2]</group>
-                <key>MyController.hotcue_setclear_7</key>
-                <description>uku 123</description>
-                <status>0x85</status>
-                <midino>0x22</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel1]</group>
-                <key>MyController.hotcue_setclear_7</key>
-                <description>uku 456</description>
-                <status>0x94</status>
-                <midino>0x22</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel2]</group>
-                <key>MyController.hotcue_setclear_7</key>
-                <description>uku 456</description>
-                <status>0x95</status>
-                <midino>0x22</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel1]</group>
-                <key>MyController.hotcue_setclear_8</key>
-                <description>uku 123</description>
-                <status>0x84</status>
-                <midino>0x23</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel2]</group>
-                <key>MyController.hotcue_setclear_8</key>
-                <description>uku 123</description>
-                <status>0x85</status>
-                <midino>0x23</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel1]</group>
-                <key>MyController.hotcue_setclear_8</key>
-                <description>uku 456</description>
-                <status>0x94</status>
-                <midino>0x23</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel2]</group>
-                <key>MyController.hotcue_setclear_8</key>
-                <description>uku 456</description>
-                <status>0x95</status>
-                <midino>0x23</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel1]</group>
-                <key>MyController.setLoopsize</key>
-                <description>MIDI Learned from 1 messages.</description>
-                <status>0xB4</status>
-                <midino>0x34</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel2]</group>
-                <key>MyController.setLoopsize</key>
-                <description>MIDI Learned from 1 messages.</description>
-                <status>0xB5</status>
-                <midino>0x34</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel1]</group>
-                <key>MyController.deckRateLsb</key>
-                <description>MIDI Learned from 30 messages.</description>
-                <status>0xB0</status>
-                <midino>0x3F</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel2]</group>
-                <key>MyController.deckRateLsb</key>
-                <description>MIDI Learned from 30 messages.</description>
-                <status>0xB1</status>
-                <midino>0x3F</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel1]</group>
-                <key>MyController.toggleLoop</key>
-                <description>MIDI Learned from 1 messages.</description>
-                <status>0x94</status>
-                <midino>0x40</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel2]</group>
-                <key>MyController.toggleLoop</key>
-                <description>MIDI Learned from 1 messages.</description>
-                <status>0x95</status>
-                <midino>0x40</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel2]</group>
-                <key>MyController.addAutoDJ</key>
-                <description>MIDI Learned from 1 messages.</description>
-                <status>0x91</status>
-                <midino>0x24</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel2]</group>
-                <key>MyController.addAutoDJ</key>
-                <description>MIDI Learned from 1 messages.</description>
-                <status>0x81</status>
-                <midino>0x24</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel1]</group>
-                <key>MyController.syncButton</key>
-                <description>SHIFT + SYNC</description>
-                <status>0x80</status>
-                <midino>0x03</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel1]</group>
-                <key>MyController.cueButton</key>
-                <description>SHIFT + CUE</description>
-                <status>0x80</status>
-                <midino>0x05</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel1]</group>
-                <key>MyController.playpause</key>
-                <description>SHIFT + PLAY</description>
-                <status>0x80</status>
-                <midino>0x10</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel1]</group>
-                <key>MyController.syncButton</key>
-                <description>SHIFT + SYNC</description>
-                <status>0x90</status>
-                <midino>0x03</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel1]</group>
-                <key>MyController.cueButton</key>
-                <description>SHIFT + CUE</description>
-                <status>0x90</status>
-                <midino>0x05</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel1]</group>
-                <key>MyController.playpause</key>
-                <description>SHIFT + PLAY</description>
-                <status>0x90</status>
-                <midino>0x10</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel1]</group>
-                <key>MyController.jogSeek</key>
-                <description>Jog wheel seek (SHIFT)</description>
-                <status>0xB0</status>
-                <midino>0x2B</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel2]</group>
-                <key>MyController.syncButton</key>
-                <description>SHIFT + SYNC</description>
-                <status>0x81</status>
-                <midino>0x03</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel2]</group>
-                <key>MyController.cueButton</key>
-                <description>SHIFT + CUE</description>
-                <status>0x81</status>
-                <midino>0x05</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel2]</group>
-                <key>MyController.playpause</key>
-                <description>SHIFT + PLAY</description>
-                <status>0x81</status>
-                <midino>0x10</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel2]</group>
-                <key>MyController.syncButton</key>
-                <description>SHIFT + SYNC</description>
-                <status>0x91</status>
-                <midino>0x03</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel2]</group>
-                <key>MyController.cueButton</key>
-                <description>SHIFT + CUE</description>
-                <status>0x91</status>
-                <midino>0x05</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel2]</group>
-                <key>MyController.playpause</key>
-                <description>SHIFT + PLAY</description>
-                <status>0x91</status>
-                <midino>0x10</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel2]</group>
-                <key>MyController.jogSeek</key>
-                <description>Jog wheel seek (SHIFT)</description>
-                <status>0xB1</status>
-                <midino>0x2B</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[QuickEffectRack1_[Channel1]]</group>
-                <key>MyController.fxSelectPrev</key>
-                <description>FX select (filter of both decks)</description>
-                <status>0x98</status>
-                <midino>0x0B</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[QuickEffectRack1_[Channel1]]</group>
-                <key>MyController.fxSelectNext</key>
-                <description>FX select (filter of both decks)</description>
-                <status>0x98</status>
-                <midino>0x0C</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel1]</group>
-                <key>MyController.toggleMode</key>
-                <description>MODE button</description>
-                <status>0x80</status>
-                <midino>0x20</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel2]</group>
-                <key>MyController.toggleMode</key>
-                <description>MODE button</description>
-                <status>0x81</status>
-                <midino>0x20</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel1]</group>
-                <key>MyController.modePad</key>
-                <description>Pad while MODE is held</description>
-                <status>0x94</status>
-                <midino>0x00</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel1]</group>
-                <key>MyController.modePad</key>
-                <description>Pad while MODE is held</description>
-                <status>0x94</status>
-                <midino>0x01</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel1]</group>
-                <key>MyController.modePad</key>
-                <description>Pad while MODE is held</description>
-                <status>0x94</status>
-                <midino>0x02</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel1]</group>
-                <key>MyController.modePad</key>
-                <description>Pad while MODE is held</description>
-                <status>0x94</status>
-                <midino>0x03</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel1]</group>
-                <key>MyController.modePad</key>
-                <description>Pad while MODE is held</description>
-                <status>0x94</status>
-                <midino>0x04</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel1]</group>
-                <key>MyController.modePad</key>
-                <description>Pad while MODE is held</description>
-                <status>0x94</status>
-                <midino>0x05</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel1]</group>
-                <key>MyController.modePad</key>
-                <description>Pad while MODE is held</description>
-                <status>0x94</status>
-                <midino>0x06</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel1]</group>
-                <key>MyController.modePad</key>
-                <description>Pad while MODE is held</description>
-                <status>0x94</status>
-                <midino>0x07</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel1]</group>
-                <key>MyController.modePad</key>
-                <description>Pad while MODE is held</description>
-                <status>0x94</status>
-                <midino>0x08</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel1]</group>
-                <key>MyController.modePad</key>
-                <description>Pad while MODE is held</description>
-                <status>0x94</status>
-                <midino>0x09</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel1]</group>
-                <key>MyController.modePad</key>
-                <description>Pad while MODE is held</description>
-                <status>0x94</status>
-                <midino>0x0A</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel1]</group>
-                <key>MyController.modePad</key>
-                <description>Pad while MODE is held</description>
-                <status>0x94</status>
-                <midino>0x0B</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel1]</group>
-                <key>MyController.modePad</key>
-                <description>Pad while MODE is held</description>
-                <status>0x94</status>
-                <midino>0x0C</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel1]</group>
-                <key>MyController.modePad</key>
-                <description>Pad while MODE is held</description>
-                <status>0x94</status>
-                <midino>0x0D</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel1]</group>
-                <key>MyController.modePad</key>
-                <description>Pad while MODE is held</description>
-                <status>0x94</status>
-                <midino>0x0E</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel1]</group>
-                <key>MyController.modePad</key>
-                <description>Pad while MODE is held</description>
-                <status>0x94</status>
-                <midino>0x0F</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel1]</group>
-                <key>MyController.modePad</key>
-                <description>Pad while MODE is held</description>
-                <status>0x94</status>
-                <midino>0x10</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel1]</group>
-                <key>MyController.modePad</key>
-                <description>Pad while MODE is held</description>
-                <status>0x94</status>
-                <midino>0x11</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel1]</group>
-                <key>MyController.modePad</key>
-                <description>Pad while MODE is held</description>
-                <status>0x94</status>
-                <midino>0x12</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel1]</group>
-                <key>MyController.modePad</key>
-                <description>Pad while MODE is held</description>
-                <status>0x94</status>
-                <midino>0x13</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel2]</group>
-                <key>MyController.modePad</key>
-                <description>Pad while MODE is held</description>
-                <status>0x95</status>
-                <midino>0x00</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel2]</group>
-                <key>MyController.modePad</key>
-                <description>Pad while MODE is held</description>
-                <status>0x95</status>
-                <midino>0x01</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel2]</group>
-                <key>MyController.modePad</key>
-                <description>Pad while MODE is held</description>
-                <status>0x95</status>
-                <midino>0x02</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel2]</group>
-                <key>MyController.modePad</key>
-                <description>Pad while MODE is held</description>
-                <status>0x95</status>
-                <midino>0x03</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel2]</group>
-                <key>MyController.modePad</key>
-                <description>Pad while MODE is held</description>
-                <status>0x95</status>
-                <midino>0x04</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel2]</group>
-                <key>MyController.modePad</key>
-                <description>Pad while MODE is held</description>
-                <status>0x95</status>
-                <midino>0x05</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel2]</group>
-                <key>MyController.modePad</key>
-                <description>Pad while MODE is held</description>
-                <status>0x95</status>
-                <midino>0x06</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel2]</group>
-                <key>MyController.modePad</key>
-                <description>Pad while MODE is held</description>
-                <status>0x95</status>
-                <midino>0x07</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel2]</group>
-                <key>MyController.modePad</key>
-                <description>Pad while MODE is held</description>
-                <status>0x95</status>
-                <midino>0x08</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel2]</group>
-                <key>MyController.modePad</key>
-                <description>Pad while MODE is held</description>
-                <status>0x95</status>
-                <midino>0x09</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel2]</group>
-                <key>MyController.modePad</key>
-                <description>Pad while MODE is held</description>
-                <status>0x95</status>
-                <midino>0x0A</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel2]</group>
-                <key>MyController.modePad</key>
-                <description>Pad while MODE is held</description>
-                <status>0x95</status>
-                <midino>0x0B</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel2]</group>
-                <key>MyController.modePad</key>
-                <description>Pad while MODE is held</description>
-                <status>0x95</status>
-                <midino>0x0C</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel2]</group>
-                <key>MyController.modePad</key>
-                <description>Pad while MODE is held</description>
-                <status>0x95</status>
-                <midino>0x0D</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel2]</group>
-                <key>MyController.modePad</key>
-                <description>Pad while MODE is held</description>
-                <status>0x95</status>
-                <midino>0x0E</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel2]</group>
-                <key>MyController.modePad</key>
-                <description>Pad while MODE is held</description>
-                <status>0x95</status>
-                <midino>0x0F</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel2]</group>
-                <key>MyController.modePad</key>
-                <description>Pad while MODE is held</description>
-                <status>0x95</status>
-                <midino>0x10</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel2]</group>
-                <key>MyController.modePad</key>
-                <description>Pad while MODE is held</description>
-                <status>0x95</status>
-                <midino>0x11</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel2]</group>
-                <key>MyController.modePad</key>
-                <description>Pad while MODE is held</description>
-                <status>0x95</status>
-                <midino>0x12</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel2]</group>
-                <key>MyController.modePad</key>
-                <description>Pad while MODE is held</description>
-                <status>0x95</status>
-                <midino>0x13</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-        </controls>
-        <outputs/>
-    </controller>
+  <info>
+    <name>Reloop Buddy</name>
+    <author>Crocodile Andy, DasJott</author>
+    <description>Mapping for the Reloop Buddy, behaving like in Algoriddim djay where possible</description>
+    <manual>reloop_buddy</manual>
+  </info>
+  <controller id="Reloop">
+    <scriptfiles>
+      <file filename="Reloop-Buddy.scripts.js" functionprefix="ReloopBuddy"/>
+    </scriptfiles>
+    <controls>
+      <control>
+        <group>[Channel1]</group>
+        <key>ReloopBuddy.playpause</key>
+        <description>Deck 1: PLAY</description>
+        <status>0x80</status>
+        <midino>0x00</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel1]</group>
+        <key>ReloopBuddy.cueButton</key>
+        <description>Deck 1: CUE</description>
+        <status>0x80</status>
+        <midino>0x01</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel1]</group>
+        <key>ReloopBuddy.syncButton</key>
+        <description>Deck 1: SYNC</description>
+        <status>0x80</status>
+        <midino>0x02</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel1]</group>
+        <key>ReloopBuddy.syncButton</key>
+        <description>Deck 1: SYNC</description>
+        <status>0x80</status>
+        <midino>0x03</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel1]</group>
+        <key>ReloopBuddy.cueButton</key>
+        <description>Deck 1: CUE</description>
+        <status>0x80</status>
+        <midino>0x05</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel1]</group>
+        <key>ReloopBuddy.wheelTouchA</key>
+        <description>Deck 1: jog wheel touch</description>
+        <status>0x80</status>
+        <midino>0x06</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel1]</group>
+        <key>ReloopBuddy.playpause</key>
+        <description>Deck 1: PLAY</description>
+        <status>0x80</status>
+        <midino>0x10</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel1]</group>
+        <key>pfl</key>
+        <description>Deck 1: headphone cue</description>
+        <status>0x80</status>
+        <midino>0x1B</midino>
+        <options>
+          <normal/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel1]</group>
+        <key>ReloopBuddy.toggleMode</key>
+        <description>Deck 1: MODE</description>
+        <status>0x80</status>
+        <midino>0x20</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel2]</group>
+        <key>ReloopBuddy.playpause</key>
+        <description>Deck 2: PLAY</description>
+        <status>0x81</status>
+        <midino>0x00</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel2]</group>
+        <key>ReloopBuddy.cueButton</key>
+        <description>Deck 2: CUE</description>
+        <status>0x81</status>
+        <midino>0x01</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel2]</group>
+        <key>ReloopBuddy.syncButton</key>
+        <description>Deck 2: SYNC</description>
+        <status>0x81</status>
+        <midino>0x02</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel2]</group>
+        <key>ReloopBuddy.syncButton</key>
+        <description>Deck 2: SYNC</description>
+        <status>0x81</status>
+        <midino>0x03</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel2]</group>
+        <key>ReloopBuddy.cueButton</key>
+        <description>Deck 2: CUE</description>
+        <status>0x81</status>
+        <midino>0x05</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel2]</group>
+        <key>ReloopBuddy.wheelTouchB</key>
+        <description>Deck 2: jog wheel touch</description>
+        <status>0x81</status>
+        <midino>0x06</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel2]</group>
+        <key>ReloopBuddy.playpause</key>
+        <description>Deck 2: PLAY</description>
+        <status>0x81</status>
+        <midino>0x10</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel2]</group>
+        <key>pfl</key>
+        <description>Deck 2: headphone cue</description>
+        <status>0x81</status>
+        <midino>0x1B</midino>
+        <options>
+          <normal/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel2]</group>
+        <key>ReloopBuddy.toggleMode</key>
+        <description>Deck 2: MODE</description>
+        <status>0x81</status>
+        <midino>0x20</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel2]</group>
+        <key>ReloopBuddy.addAutoDJ</key>
+        <description>Deck 2: add track to Auto DJ</description>
+        <status>0x81</status>
+        <midino>0x24</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel1]</group>
+        <key>ReloopBuddy.hotcue1</key>
+        <description>Deck 1: pad 1</description>
+        <status>0x84</status>
+        <midino>0x14</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel1]</group>
+        <key>ReloopBuddy.hotcue2</key>
+        <description>Deck 1: pad 2</description>
+        <status>0x84</status>
+        <midino>0x15</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel1]</group>
+        <key>ReloopBuddy.hotcue3</key>
+        <description>Deck 1: pad 3</description>
+        <status>0x84</status>
+        <midino>0x16</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel1]</group>
+        <key>ReloopBuddy.hotcue4</key>
+        <description>Deck 1: pad 4</description>
+        <status>0x84</status>
+        <midino>0x17</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel1]</group>
+        <key>ReloopBuddy.hotcue5</key>
+        <description>Deck 1: pad 5</description>
+        <status>0x84</status>
+        <midino>0x18</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel1]</group>
+        <key>ReloopBuddy.hotcue6</key>
+        <description>Deck 1: pad 6</description>
+        <status>0x84</status>
+        <midino>0x19</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel1]</group>
+        <key>ReloopBuddy.hotcue7</key>
+        <description>Deck 1: pad 7</description>
+        <status>0x84</status>
+        <midino>0x1A</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel1]</group>
+        <key>ReloopBuddy.hotcue8</key>
+        <description>Deck 1: pad 8</description>
+        <status>0x84</status>
+        <midino>0x1B</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel1]</group>
+        <key>ReloopBuddy.hotcueClear1</key>
+        <description>Deck 1: SHIFT + pad 1</description>
+        <status>0x84</status>
+        <midino>0x1C</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel1]</group>
+        <key>ReloopBuddy.hotcueClear2</key>
+        <description>Deck 1: SHIFT + pad 2</description>
+        <status>0x84</status>
+        <midino>0x1D</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel1]</group>
+        <key>ReloopBuddy.hotcueClear3</key>
+        <description>Deck 1: SHIFT + pad 3</description>
+        <status>0x84</status>
+        <midino>0x1E</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel1]</group>
+        <key>ReloopBuddy.hotcueClear4</key>
+        <description>Deck 1: SHIFT + pad 4</description>
+        <status>0x84</status>
+        <midino>0x1F</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel1]</group>
+        <key>ReloopBuddy.hotcueClear5</key>
+        <description>Deck 1: SHIFT + pad 5</description>
+        <status>0x84</status>
+        <midino>0x20</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel1]</group>
+        <key>ReloopBuddy.hotcueClear6</key>
+        <description>Deck 1: SHIFT + pad 6</description>
+        <status>0x84</status>
+        <midino>0x21</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel1]</group>
+        <key>ReloopBuddy.hotcueClear7</key>
+        <description>Deck 1: SHIFT + pad 7</description>
+        <status>0x84</status>
+        <midino>0x22</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel1]</group>
+        <key>ReloopBuddy.hotcueClear8</key>
+        <description>Deck 1: SHIFT + pad 8</description>
+        <status>0x84</status>
+        <midino>0x23</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel2]</group>
+        <key>ReloopBuddy.hotcue1</key>
+        <description>Deck 2: pad 1</description>
+        <status>0x85</status>
+        <midino>0x14</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel2]</group>
+        <key>ReloopBuddy.hotcue2</key>
+        <description>Deck 2: pad 2</description>
+        <status>0x85</status>
+        <midino>0x15</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel2]</group>
+        <key>ReloopBuddy.hotcue3</key>
+        <description>Deck 2: pad 3</description>
+        <status>0x85</status>
+        <midino>0x16</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel2]</group>
+        <key>ReloopBuddy.hotcue4</key>
+        <description>Deck 2: pad 4</description>
+        <status>0x85</status>
+        <midino>0x17</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel2]</group>
+        <key>ReloopBuddy.hotcue5</key>
+        <description>Deck 2: pad 5</description>
+        <status>0x85</status>
+        <midino>0x18</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel2]</group>
+        <key>ReloopBuddy.hotcue6</key>
+        <description>Deck 2: pad 6</description>
+        <status>0x85</status>
+        <midino>0x19</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel2]</group>
+        <key>ReloopBuddy.hotcue7</key>
+        <description>Deck 2: pad 7</description>
+        <status>0x85</status>
+        <midino>0x1A</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel2]</group>
+        <key>ReloopBuddy.hotcue8</key>
+        <description>Deck 2: pad 8</description>
+        <status>0x85</status>
+        <midino>0x1B</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel2]</group>
+        <key>ReloopBuddy.hotcueClear1</key>
+        <description>Deck 2: SHIFT + pad 1</description>
+        <status>0x85</status>
+        <midino>0x1C</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel2]</group>
+        <key>ReloopBuddy.hotcueClear2</key>
+        <description>Deck 2: SHIFT + pad 2</description>
+        <status>0x85</status>
+        <midino>0x1D</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel2]</group>
+        <key>ReloopBuddy.hotcueClear3</key>
+        <description>Deck 2: SHIFT + pad 3</description>
+        <status>0x85</status>
+        <midino>0x1E</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel2]</group>
+        <key>ReloopBuddy.hotcueClear4</key>
+        <description>Deck 2: SHIFT + pad 4</description>
+        <status>0x85</status>
+        <midino>0x1F</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel2]</group>
+        <key>ReloopBuddy.hotcueClear5</key>
+        <description>Deck 2: SHIFT + pad 5</description>
+        <status>0x85</status>
+        <midino>0x20</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel2]</group>
+        <key>ReloopBuddy.hotcueClear6</key>
+        <description>Deck 2: SHIFT + pad 6</description>
+        <status>0x85</status>
+        <midino>0x21</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel2]</group>
+        <key>ReloopBuddy.hotcueClear7</key>
+        <description>Deck 2: SHIFT + pad 7</description>
+        <status>0x85</status>
+        <midino>0x22</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel2]</group>
+        <key>ReloopBuddy.hotcueClear8</key>
+        <description>Deck 2: SHIFT + pad 8</description>
+        <status>0x85</status>
+        <midino>0x23</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[QuickEffectRack1_[Channel1]]</group>
+        <key>ReloopBuddy.fxSwitch</key>
+        <description>Deck 1: FX switch</description>
+        <status>0x88</status>
+        <midino>0x00</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[QuickEffectRack1_[Channel2]]</group>
+        <key>ReloopBuddy.fxSwitch</key>
+        <description>Deck 2: FX switch</description>
+        <status>0x89</status>
+        <midino>0x00</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Library]</group>
+        <key>ReloopBuddy.moveToLibraryPane</key>
+        <description>browse encoder press, move library focus</description>
+        <status>0x8E</status>
+        <midino>0x06</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel1]</group>
+        <key>ReloopBuddy.playpause</key>
+        <description>Deck 1: PLAY</description>
+        <status>0x90</status>
+        <midino>0x00</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel1]</group>
+        <key>ReloopBuddy.cueButton</key>
+        <description>Deck 1: CUE</description>
+        <status>0x90</status>
+        <midino>0x01</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel1]</group>
+        <key>ReloopBuddy.syncButton</key>
+        <description>Deck 1: SYNC</description>
+        <status>0x90</status>
+        <midino>0x02</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel1]</group>
+        <key>ReloopBuddy.syncButton</key>
+        <description>Deck 1: SYNC</description>
+        <status>0x90</status>
+        <midino>0x03</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel1]</group>
+        <key>ReloopBuddy.cueButton</key>
+        <description>Deck 1: CUE</description>
+        <status>0x90</status>
+        <midino>0x05</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel1]</group>
+        <key>ReloopBuddy.wheelTouchA</key>
+        <description>Deck 1: jog wheel touch</description>
+        <status>0x90</status>
+        <midino>0x06</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel1]</group>
+        <key>ReloopBuddy.playpause</key>
+        <description>Deck 1: PLAY</description>
+        <status>0x90</status>
+        <midino>0x10</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel1]</group>
+        <key>pfl</key>
+        <description>Deck 1: headphone cue</description>
+        <status>0x90</status>
+        <midino>0x1B</midino>
+        <options>
+          <normal/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel1]</group>
+        <key>ReloopBuddy.toggleMode</key>
+        <description>Deck 1: MODE</description>
+        <status>0x90</status>
+        <midino>0x20</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel2]</group>
+        <key>ReloopBuddy.playpause</key>
+        <description>Deck 2: PLAY</description>
+        <status>0x91</status>
+        <midino>0x00</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel2]</group>
+        <key>ReloopBuddy.cueButton</key>
+        <description>Deck 2: CUE</description>
+        <status>0x91</status>
+        <midino>0x01</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel2]</group>
+        <key>ReloopBuddy.syncButton</key>
+        <description>Deck 2: SYNC</description>
+        <status>0x91</status>
+        <midino>0x02</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel2]</group>
+        <key>ReloopBuddy.syncButton</key>
+        <description>Deck 2: SYNC</description>
+        <status>0x91</status>
+        <midino>0x03</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel2]</group>
+        <key>ReloopBuddy.cueButton</key>
+        <description>Deck 2: CUE</description>
+        <status>0x91</status>
+        <midino>0x05</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel2]</group>
+        <key>ReloopBuddy.wheelTouchB</key>
+        <description>Deck 2: jog wheel touch</description>
+        <status>0x91</status>
+        <midino>0x06</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel2]</group>
+        <key>ReloopBuddy.playpause</key>
+        <description>Deck 2: PLAY</description>
+        <status>0x91</status>
+        <midino>0x10</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel2]</group>
+        <key>pfl</key>
+        <description>Deck 2: headphone cue</description>
+        <status>0x91</status>
+        <midino>0x1B</midino>
+        <options>
+          <normal/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel2]</group>
+        <key>ReloopBuddy.toggleMode</key>
+        <description>Deck 2: MODE</description>
+        <status>0x91</status>
+        <midino>0x20</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel2]</group>
+        <key>ReloopBuddy.addAutoDJ</key>
+        <description>Deck 2: add track to Auto DJ</description>
+        <status>0x91</status>
+        <midino>0x24</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel1]</group>
+        <key>ReloopBuddy.modePad</key>
+        <description>Deck 1: MODE + pad 1</description>
+        <status>0x94</status>
+        <midino>0x00</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel1]</group>
+        <key>ReloopBuddy.modePad</key>
+        <description>Deck 1: MODE + pad 3</description>
+        <status>0x94</status>
+        <midino>0x02</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel1]</group>
+        <key>ReloopBuddy.modePad</key>
+        <description>Deck 1: MODE + pad 7</description>
+        <status>0x94</status>
+        <midino>0x08</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel1]</group>
+        <key>ReloopBuddy.modePad</key>
+        <description>Deck 1: MODE + pad 6</description>
+        <status>0x94</status>
+        <midino>0x09</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel1]</group>
+        <key>ReloopBuddy.modePad</key>
+        <description>Deck 1: MODE + pad 4</description>
+        <status>0x94</status>
+        <midino>0x0B</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel1]</group>
+        <key>ReloopBuddy.modePad</key>
+        <description>Deck 1: MODE + pad 5</description>
+        <status>0x94</status>
+        <midino>0x0F</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel1]</group>
+        <key>ReloopBuddy.modePad</key>
+        <description>Deck 1: MODE + pad 2</description>
+        <status>0x94</status>
+        <midino>0x11</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel1]</group>
+        <key>ReloopBuddy.modePad</key>
+        <description>Deck 1: MODE + pad 8</description>
+        <status>0x94</status>
+        <midino>0x12</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel1]</group>
+        <key>ReloopBuddy.hotcue1</key>
+        <description>Deck 1: pad 1</description>
+        <status>0x94</status>
+        <midino>0x14</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel1]</group>
+        <key>ReloopBuddy.hotcue2</key>
+        <description>Deck 1: pad 2</description>
+        <status>0x94</status>
+        <midino>0x15</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel1]</group>
+        <key>ReloopBuddy.hotcue3</key>
+        <description>Deck 1: pad 3</description>
+        <status>0x94</status>
+        <midino>0x16</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel1]</group>
+        <key>ReloopBuddy.hotcue4</key>
+        <description>Deck 1: pad 4</description>
+        <status>0x94</status>
+        <midino>0x17</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel1]</group>
+        <key>ReloopBuddy.hotcue5</key>
+        <description>Deck 1: pad 5</description>
+        <status>0x94</status>
+        <midino>0x18</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel1]</group>
+        <key>ReloopBuddy.hotcue6</key>
+        <description>Deck 1: pad 6</description>
+        <status>0x94</status>
+        <midino>0x19</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel1]</group>
+        <key>ReloopBuddy.hotcue7</key>
+        <description>Deck 1: pad 7</description>
+        <status>0x94</status>
+        <midino>0x1A</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel1]</group>
+        <key>ReloopBuddy.hotcue8</key>
+        <description>Deck 1: pad 8</description>
+        <status>0x94</status>
+        <midino>0x1B</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel1]</group>
+        <key>ReloopBuddy.hotcueClear1</key>
+        <description>Deck 1: SHIFT + pad 1</description>
+        <status>0x94</status>
+        <midino>0x1C</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel1]</group>
+        <key>ReloopBuddy.hotcueClear2</key>
+        <description>Deck 1: SHIFT + pad 2</description>
+        <status>0x94</status>
+        <midino>0x1D</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel1]</group>
+        <key>ReloopBuddy.hotcueClear3</key>
+        <description>Deck 1: SHIFT + pad 3</description>
+        <status>0x94</status>
+        <midino>0x1E</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel1]</group>
+        <key>ReloopBuddy.hotcueClear4</key>
+        <description>Deck 1: SHIFT + pad 4</description>
+        <status>0x94</status>
+        <midino>0x1F</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel1]</group>
+        <key>ReloopBuddy.hotcueClear5</key>
+        <description>Deck 1: SHIFT + pad 5</description>
+        <status>0x94</status>
+        <midino>0x20</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel1]</group>
+        <key>ReloopBuddy.hotcueClear6</key>
+        <description>Deck 1: SHIFT + pad 6</description>
+        <status>0x94</status>
+        <midino>0x21</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel1]</group>
+        <key>ReloopBuddy.hotcueClear7</key>
+        <description>Deck 1: SHIFT + pad 7</description>
+        <status>0x94</status>
+        <midino>0x22</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel1]</group>
+        <key>ReloopBuddy.hotcueClear8</key>
+        <description>Deck 1: SHIFT + pad 8</description>
+        <status>0x94</status>
+        <midino>0x23</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel1]</group>
+        <key>ReloopBuddy.toggleLoop</key>
+        <description>Deck 1: loop encoder press, loop on/off</description>
+        <status>0x94</status>
+        <midino>0x40</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel2]</group>
+        <key>ReloopBuddy.modePad</key>
+        <description>Deck 2: MODE + pad 1</description>
+        <status>0x95</status>
+        <midino>0x00</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel2]</group>
+        <key>ReloopBuddy.modePad</key>
+        <description>Deck 2: MODE + pad 3</description>
+        <status>0x95</status>
+        <midino>0x02</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel2]</group>
+        <key>ReloopBuddy.modePad</key>
+        <description>Deck 2: MODE + pad 7</description>
+        <status>0x95</status>
+        <midino>0x08</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel2]</group>
+        <key>ReloopBuddy.modePad</key>
+        <description>Deck 2: MODE + pad 6</description>
+        <status>0x95</status>
+        <midino>0x09</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel2]</group>
+        <key>ReloopBuddy.modePad</key>
+        <description>Deck 2: MODE + pad 4</description>
+        <status>0x95</status>
+        <midino>0x0B</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel2]</group>
+        <key>ReloopBuddy.modePad</key>
+        <description>Deck 2: MODE + pad 5</description>
+        <status>0x95</status>
+        <midino>0x0F</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel2]</group>
+        <key>ReloopBuddy.modePad</key>
+        <description>Deck 2: MODE + pad 2</description>
+        <status>0x95</status>
+        <midino>0x11</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel2]</group>
+        <key>ReloopBuddy.modePad</key>
+        <description>Deck 2: MODE + pad 8</description>
+        <status>0x95</status>
+        <midino>0x12</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel2]</group>
+        <key>ReloopBuddy.hotcue1</key>
+        <description>Deck 2: pad 1</description>
+        <status>0x95</status>
+        <midino>0x14</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel2]</group>
+        <key>ReloopBuddy.hotcue2</key>
+        <description>Deck 2: pad 2</description>
+        <status>0x95</status>
+        <midino>0x15</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel2]</group>
+        <key>ReloopBuddy.hotcue3</key>
+        <description>Deck 2: pad 3</description>
+        <status>0x95</status>
+        <midino>0x16</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel2]</group>
+        <key>ReloopBuddy.hotcue4</key>
+        <description>Deck 2: pad 4</description>
+        <status>0x95</status>
+        <midino>0x17</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel2]</group>
+        <key>ReloopBuddy.hotcue5</key>
+        <description>Deck 2: pad 5</description>
+        <status>0x95</status>
+        <midino>0x18</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel2]</group>
+        <key>ReloopBuddy.hotcue6</key>
+        <description>Deck 2: pad 6</description>
+        <status>0x95</status>
+        <midino>0x19</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel2]</group>
+        <key>ReloopBuddy.hotcue7</key>
+        <description>Deck 2: pad 7</description>
+        <status>0x95</status>
+        <midino>0x1A</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel2]</group>
+        <key>ReloopBuddy.hotcue8</key>
+        <description>Deck 2: pad 8</description>
+        <status>0x95</status>
+        <midino>0x1B</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel2]</group>
+        <key>ReloopBuddy.hotcueClear1</key>
+        <description>Deck 2: SHIFT + pad 1</description>
+        <status>0x95</status>
+        <midino>0x1C</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel2]</group>
+        <key>ReloopBuddy.hotcueClear2</key>
+        <description>Deck 2: SHIFT + pad 2</description>
+        <status>0x95</status>
+        <midino>0x1D</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel2]</group>
+        <key>ReloopBuddy.hotcueClear3</key>
+        <description>Deck 2: SHIFT + pad 3</description>
+        <status>0x95</status>
+        <midino>0x1E</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel2]</group>
+        <key>ReloopBuddy.hotcueClear4</key>
+        <description>Deck 2: SHIFT + pad 4</description>
+        <status>0x95</status>
+        <midino>0x1F</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel2]</group>
+        <key>ReloopBuddy.hotcueClear5</key>
+        <description>Deck 2: SHIFT + pad 5</description>
+        <status>0x95</status>
+        <midino>0x20</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel2]</group>
+        <key>ReloopBuddy.hotcueClear6</key>
+        <description>Deck 2: SHIFT + pad 6</description>
+        <status>0x95</status>
+        <midino>0x21</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel2]</group>
+        <key>ReloopBuddy.hotcueClear7</key>
+        <description>Deck 2: SHIFT + pad 7</description>
+        <status>0x95</status>
+        <midino>0x22</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel2]</group>
+        <key>ReloopBuddy.hotcueClear8</key>
+        <description>Deck 2: SHIFT + pad 8</description>
+        <status>0x95</status>
+        <midino>0x23</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel2]</group>
+        <key>ReloopBuddy.toggleLoop</key>
+        <description>Deck 2: loop encoder press, loop on/off</description>
+        <status>0x95</status>
+        <midino>0x40</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[QuickEffectRack1_[Channel1]]</group>
+        <key>ReloopBuddy.fxSwitch</key>
+        <description>Deck 1: FX switch</description>
+        <status>0x98</status>
+        <midino>0x00</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[QuickEffectRack1_[Channel1]]</group>
+        <key>ReloopBuddy.fxSelectPrev</key>
+        <description>Deck 1: FX SELECT, previous quick effect</description>
+        <status>0x98</status>
+        <midino>0x05</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[QuickEffectRack1_[Channel1]]</group>
+        <key>ReloopBuddy.fxSelectPrev</key>
+        <description>Deck 1: FX SELECT, previous quick effect</description>
+        <status>0x98</status>
+        <midino>0x0B</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[QuickEffectRack1_[Channel1]]</group>
+        <key>ReloopBuddy.fxSelectNext</key>
+        <description>Deck 1: FX SELECT, next quick effect</description>
+        <status>0x98</status>
+        <midino>0x0C</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[QuickEffectRack1_[Channel2]]</group>
+        <key>ReloopBuddy.fxSwitch</key>
+        <description>Deck 2: FX switch</description>
+        <status>0x99</status>
+        <midino>0x00</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[QuickEffectRack1_[Channel1]]</group>
+        <key>ReloopBuddy.fxSelectNext</key>
+        <description>Deck 1: FX SELECT, next quick effect</description>
+        <status>0x99</status>
+        <midino>0x06</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[QuickEffectRack1_[Channel2]]</group>
+        <key>ReloopBuddy.fxSelectPrev</key>
+        <description>Deck 2: FX SELECT, previous quick effect</description>
+        <status>0x99</status>
+        <midino>0x0B</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[QuickEffectRack1_[Channel2]]</group>
+        <key>ReloopBuddy.fxSelectNext</key>
+        <description>Deck 2: FX SELECT, next quick effect</description>
+        <status>0x99</status>
+        <midino>0x0C</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel1]</group>
+        <key>ReloopBuddy.loadTrack</key>
+        <description>Deck 1: LOAD</description>
+        <status>0x9E</status>
+        <midino>0x02</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel2]</group>
+        <key>ReloopBuddy.loadTrack</key>
+        <description>Deck 2: LOAD</description>
+        <status>0x9E</status>
+        <midino>0x03</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Library]</group>
+        <key>ReloopBuddy.moveToLibraryPane</key>
+        <description>browse encoder press, move library focus</description>
+        <status>0x9E</status>
+        <midino>0x06</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel1]</group>
+        <key>ReloopBuddy.scratchWheelA</key>
+        <description>Deck 1: jog wheel turn</description>
+        <status>0xB0</status>
+        <midino>0x06</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel1]</group>
+        <key>ReloopBuddy.deckRateMsb</key>
+        <description>Deck 1: pitch fader (MSB)</description>
+        <status>0xB0</status>
+        <midino>0x09</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[EqualizerRack1_[Channel1]_Effect1]</group>
+        <key>parameter3</key>
+        <description>Deck 1: HIGH</description>
+        <status>0xB0</status>
+        <midino>0x17</midino>
+        <options>
+          <normal/>
+        </options>
+      </control>
+      <control>
+        <group>[EqualizerRack1_[Channel1]_Effect1]</group>
+        <key>parameter1</key>
+        <description>Deck 1: LOW</description>
+        <status>0xB0</status>
+        <midino>0x19</midino>
+        <options>
+          <normal/>
+        </options>
+      </control>
+      <control>
+        <group>[QuickEffectRack1_[Channel1]]</group>
+        <key>super1</key>
+        <description>Deck 1: FILTER</description>
+        <status>0xB0</status>
+        <midino>0x1A</midino>
+        <options>
+          <normal/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel1]</group>
+        <key>volume</key>
+        <description>Deck 1: channel fader</description>
+        <status>0xB0</status>
+        <midino>0x1C</midino>
+        <options>
+          <normal/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel1]</group>
+        <key>ReloopBuddy.starsDeck</key>
+        <description>Deck 1: SHIFT + loop encoder, star rating</description>
+        <status>0xB0</status>
+        <midino>0x21</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel1]</group>
+        <key>ReloopBuddy.jogSeek</key>
+        <description>Deck 1: SHIFT + jog wheel, move through the track</description>
+        <status>0xB0</status>
+        <midino>0x2B</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel1]</group>
+        <key>ReloopBuddy.deckRateLsb</key>
+        <description>Deck 1: pitch fader (LSB)</description>
+        <status>0xB0</status>
+        <midino>0x3F</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel2]</group>
+        <key>ReloopBuddy.scratchWheelB</key>
+        <description>Deck 2: jog wheel turn</description>
+        <status>0xB1</status>
+        <midino>0x06</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel2]</group>
+        <key>ReloopBuddy.deckRateMsb</key>
+        <description>Deck 2: pitch fader (MSB)</description>
+        <status>0xB1</status>
+        <midino>0x09</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[EqualizerRack1_[Channel2]_Effect1]</group>
+        <key>parameter3</key>
+        <description>Deck 2: HIGH</description>
+        <status>0xB1</status>
+        <midino>0x17</midino>
+        <options>
+          <normal/>
+        </options>
+      </control>
+      <control>
+        <group>[EqualizerRack1_[Channel2]_Effect1]</group>
+        <key>parameter1</key>
+        <description>Deck 2: LOW</description>
+        <status>0xB1</status>
+        <midino>0x19</midino>
+        <options>
+          <normal/>
+        </options>
+      </control>
+      <control>
+        <group>[QuickEffectRack1_[Channel2]]</group>
+        <key>super1</key>
+        <description>Deck 2: FILTER</description>
+        <status>0xB1</status>
+        <midino>0x1A</midino>
+        <options>
+          <normal/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel2]</group>
+        <key>volume</key>
+        <description>Deck 2: channel fader</description>
+        <status>0xB1</status>
+        <midino>0x1C</midino>
+        <options>
+          <normal/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel2]</group>
+        <key>ReloopBuddy.starsDeck</key>
+        <description>Deck 2: SHIFT + loop encoder, star rating</description>
+        <status>0xB1</status>
+        <midino>0x21</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel2]</group>
+        <key>ReloopBuddy.jogSeek</key>
+        <description>Deck 2: SHIFT + jog wheel, move through the track</description>
+        <status>0xB1</status>
+        <midino>0x2B</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel2]</group>
+        <key>ReloopBuddy.deckRateLsb</key>
+        <description>Deck 2: pitch fader (LSB)</description>
+        <status>0xB1</status>
+        <midino>0x3F</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel1]</group>
+        <key>ReloopBuddy.setLoopsize</key>
+        <description>Deck 1: loop encoder turn, halve/double the loop</description>
+        <status>0xB4</status>
+        <midino>0x34</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Channel2]</group>
+        <key>ReloopBuddy.setLoopsize</key>
+        <description>Deck 2: loop encoder turn, halve/double the loop</description>
+        <status>0xB5</status>
+        <midino>0x34</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[QuickEffectRack1]</group>
+        <key>ReloopBuddy.fxParam</key>
+        <description>FX PARAM, quick effect strength of both decks</description>
+        <status>0xB8</status>
+        <midino>0x00</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[QuickEffectRack1]</group>
+        <key>ReloopBuddy.fxParam</key>
+        <description>FX PARAM, quick effect strength of both decks</description>
+        <status>0xB9</status>
+        <midino>0x00</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Library]</group>
+        <key>ReloopBuddy.moveVertical</key>
+        <description>browse encoder, scroll the library</description>
+        <status>0xBE</status>
+        <midino>0x00</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Master]</group>
+        <key>crossfader</key>
+        <description>crossfader</description>
+        <status>0xBE</status>
+        <midino>0x08</midino>
+        <options>
+          <normal/>
+        </options>
+      </control>
+      <control>
+        <group>[Master]</group>
+        <key>ReloopBuddy.headGain</key>
+        <description>headphone volume</description>
+        <status>0xBE</status>
+        <midino>0x0C</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+      <control>
+        <group>[Master]</group>
+        <key>headMix</key>
+        <description>headphone cue mix</description>
+        <status>0xBE</status>
+        <midino>0x0D</midino>
+        <options>
+          <normal/>
+        </options>
+      </control>
+      <control>
+        <group>[Library]</group>
+        <key>ReloopBuddy.moveVertical</key>
+        <description>SHIFT + browse encoder, scroll the library</description>
+        <status>0xBE</status>
+        <midino>0x78</midino>
+        <options>
+          <script-binding/>
+        </options>
+      </control>
+    </controls>
+    <outputs/>
+  </controller>
 </MixxxControllerPreset>

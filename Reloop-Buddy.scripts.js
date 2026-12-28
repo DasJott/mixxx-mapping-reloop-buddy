@@ -5,7 +5,7 @@
 // * (version 1.0, March 2019)
 // *
 // * The controls behave like in Algoriddim djay as far as Mixxx allows it.
-// * Tested with Mixxx 2.5. The version is set in MyController.version below.
+// * Tested with Mixxx 2.5. The version is set in ReloopBuddy.version below.
 // *
 // * Touch FX (MODE + pad 3) uses Mixxx' quick effects, not the effects of djay.
 // * Not implemented: pad mode Slicer (MODE + pad 5), decks 3 and 4.
@@ -16,78 +16,70 @@ const BLUE = 0x6B;
 const GREEN = 0x7C;
 const WHITE = 0x7F;
 const PINK = 0x72;
-const VIOLET = 0x73;
 const ORANGE = 0x74;
-const LIGHTGREEN = 0x78;
 const RED = 0x70;
 
 
 const MODE_NORMAL = 0x01;
 const MODE_SAMPLER = 0x02;
-const MODE_SETCOLOR = 0x04;
 const MODE_AUTOLOOP = 0x05;
 const MODE_BOUNCELOOP = 0x06;
 const MODE_TOUCHFX = 0x07;
 
-function ReloopBuddy() {}
-var MyController = {};
-var lMSB = 0;
-var lLSB = 0;
-var mode;
+// Mixxx looks up the function prefix as a property of the global object
+// eslint-disable-next-line no-var
+var ReloopBuddy = {};
 
-var STATE_ACTIVE = 0x01;
-var STATE_INACTIVE = 0x00;
-MyController.previewPlaying = false;
-MyController.pitchMsbValue = [0x40, 0x40];
-MyController.loopState = [STATE_INACTIVE, STATE_INACTIVE];
-MyController.mode = [MODE_NORMAL, MODE_NORMAL];
+const STATE_ACTIVE = 0x01;
+const STATE_INACTIVE = 0x00;
+ReloopBuddy.pitchMsbValue = [0x40, 0x40];
+ReloopBuddy.loopState = [STATE_INACTIVE, STATE_INACTIVE];
+ReloopBuddy.mode = [MODE_NORMAL, MODE_NORMAL];
 
-var previousMode;
-
-MyController.lastDeckLoaded = "";
+ReloopBuddy.lastDeckLoaded = "";
 
 // The pads have a second set of LEDs that is shown while SHIFT is held.
 // Keep both the same, otherwise the pads go dark when SHIFT is pressed.
-MyController.padLED = function(status, note, color) {
+ReloopBuddy.padLED = function(status, note, color) {
     midi.sendShortMsg(status, note, color);
     midi.sendShortMsg(status, note + 8, color);
 };
 
 // Mixxx ignores setting a control to the value it already has. Buttons must go
 // back to 0, otherwise they only work once.
-MyController.trigger = function(group, key) {
+ReloopBuddy.trigger = function(group, key) {
     engine.setValue(group, key, 1);
     engine.setValue(group, key, 0);
 };
 
-MyController.version = "2026-12-28.1";
-MyController.init = function() {
-    console.log("Reloop Buddy mapping version " + MyController.version);
+ReloopBuddy.version = "2026-12-28.3";
+ReloopBuddy.init = function() {
+    console.log(`Reloop Buddy mapping version ${ReloopBuddy.version}`);
 
 
     //All LEDs off
-    var i;
+    let i;
     for (i = 0; i < 8; i++) {
-        MyController.padLED(0x94, 0x14 + i, 0x00);    //Pads left
-        MyController.padLED(0x95, 0x14 + i, 0x00);    //Pads right
+        ReloopBuddy.padLED(0x94, 0x14 + i, 0x00);    //Pads left
+        ReloopBuddy.padLED(0x95, 0x14 + i, 0x00);    //Pads right
     }
 
     midi.sendShortMsg(0x90, 0x1B, 0x00);    // Headphone-cue left
     midi.sendShortMsg(0x91, 0x1B, 0x00);    // Headphone-cue right
 
-    MyController.updateModeLEDs(0);
-    MyController.updateModeLEDs(1);
+    ReloopBuddy.updateModeLEDs(0);
+    ReloopBuddy.updateModeLEDs(1);
 
     //----CUE and SYNC LEDs: show the current state
     ["[Channel1]", "[Channel2]"].forEach(function(group) {
-        MyController.setLED(engine.getValue(group, "cue_indicator"), 0x01, group);
-        MyController.setLED(engine.getValue(group, "sync_enabled"), 0x02, group);
+        ReloopBuddy.setLED(engine.getValue(group, "cue_indicator"), 0x01, group);
+        ReloopBuddy.setLED(engine.getValue(group, "sync_enabled"), 0x02, group);
     });
 
     //----Effects are off until the FX switch is used
     [1, 2].forEach(function(deck) {
-        engine.setValue("[QuickEffectRack1_[Channel" + deck + "]_Effect1]", "enabled", 1);
-        engine.setValue("[QuickEffectRack1_[Channel" + deck + "]]", "enabled", 0);
+        engine.setValue(`[QuickEffectRack1_[Channel${deck}]_Effect1]`, "enabled", 1);
+        engine.setValue(`[QuickEffectRack1_[Channel${deck}]]`, "enabled", 0);
     });
 
     //----Expand the playlists item on startup
@@ -99,312 +91,229 @@ MyController.init = function() {
 
 };
 
-MyController.shutdown = function() {
-    Object.keys(MyController.modeNotes).forEach(function(note) {
+ReloopBuddy.shutdown = function() {
+    Object.keys(ReloopBuddy.modeNotes).forEach(function(note) {
         midi.sendShortMsg(0x94, Number(note), 0x00);
         midi.sendShortMsg(0x95, Number(note), 0x00);
     });
     //All LEDs off
-    var i;
+    let i;
     for (i = 0; i < 8; i++) {
-        MyController.padLED(0x94, 0x14 + i, 0x00);    //Pads left
-        MyController.padLED(0x95, 0x14 + i, 0x00);    //Pads right
+        ReloopBuddy.padLED(0x94, 0x14 + i, 0x00);    //Pads left
+        ReloopBuddy.padLED(0x95, 0x14 + i, 0x00);    //Pads right
     }
 
     midi.sendShortMsg(0x90, 0x1B, 0x00);    // Headphone-cue left
     midi.sendShortMsg(0x91, 0x1B, 0x00);    // Headphone-cue right
 
     ["[Channel1]", "[Channel2]"].forEach(function(group) {
-        MyController.setLED(0, 0x01, group);    // CUE
-        MyController.setLED(0, 0x02, group);    // SYNC
+        ReloopBuddy.setLED(0, 0x01, group);    // CUE
+        ReloopBuddy.setLED(0, 0x02, group);    // SYNC
     });
 };
 
-MyController.padsOff_Deck = function(deck){
-    if(deck == 1){
-        for (var i = 0; i < 8; i++) {
-            MyController.padLED(0x94, 0x14 + i, 0x00);    //Pads left
-        }
-    }else if(deck == 2){
-        for (var i = 0; i < 8; i++) {
-            MyController.padLED(0x95, 0x14 + i, 0x00);    //Pads right
-        }
+ReloopBuddy.padsOff = function(deck) {
+    for (let i = 0; i < 8; i++) {
+        ReloopBuddy.padLED(0x93 + deck, 0x14 + i, 0x00);
     }
 };
 
-MyController.padsOff_Deck1 = function(){
-    for (var i = 0; i < 8; i++) {
-        MyController.padLED(0x94, 0x14 + i, 0x00);    //Pads left
-    }
-};
+engine.makeConnection("[Channel1]", "hotcue_1_enabled", function(value) { ReloopBuddy.hotcueLed1(value, 0x14); });
+engine.makeConnection("[Channel1]", "hotcue_2_enabled", function(value) { ReloopBuddy.hotcueLed1(value, 0x15); });
+engine.makeConnection("[Channel1]", "hotcue_3_enabled", function(value) { ReloopBuddy.hotcueLed1(value, 0x16); });
+engine.makeConnection("[Channel1]", "hotcue_4_enabled", function(value) { ReloopBuddy.hotcueLed1(value, 0x17); });
+engine.makeConnection("[Channel1]", "hotcue_5_enabled", function(value) { ReloopBuddy.hotcueLed1(value, 0x18); });
+engine.makeConnection("[Channel1]", "hotcue_6_enabled", function(value) { ReloopBuddy.hotcueLed1(value, 0x19); });
+engine.makeConnection("[Channel1]", "hotcue_7_enabled", function(value) { ReloopBuddy.hotcueLed1(value, 0x1A); });
+engine.makeConnection("[Channel1]", "hotcue_8_enabled", function(value) { ReloopBuddy.hotcueLed1(value, 0x1B); });
 
-MyController.padsOff_Deck2 = function(){
-    for (var i = 0; i < 8; i++) {
-        MyController.padLED(0x95, 0x14 + i, 0x00);    //Pads right
-    }
-};
-
-engine.makeConnection("[Channel1]","hotcue_1_enabled", function(value, offset) { MyController.hcue_deck1(value, 0x14); });
-engine.makeConnection("[Channel1]","hotcue_2_enabled", function(value, offset) { MyController.hcue_deck1(value, 0x15); });
-engine.makeConnection("[Channel1]","hotcue_3_enabled", function(value, offset) { MyController.hcue_deck1(value, 0x16); });
-engine.makeConnection("[Channel1]","hotcue_4_enabled", function(value, offset) { MyController.hcue_deck1(value, 0x17); });
-engine.makeConnection("[Channel1]","hotcue_5_enabled", function(value, offset) { MyController.hcue_deck1(value, 0x18); });
-engine.makeConnection("[Channel1]","hotcue_6_enabled", function(value, offset) { MyController.hcue_deck1(value, 0x19); });
-engine.makeConnection("[Channel1]","hotcue_7_enabled", function(value, offset) { MyController.hcue_deck1(value, 0x1A); });
-engine.makeConnection("[Channel1]","hotcue_8_enabled", function(value, offset) { MyController.hcue_deck1(value, 0x1B); });
-
-engine.makeConnection("[Channel2]","hotcue_1_enabled", function(value, offset) { MyController.hcue_deck2(value, 0x14); });
-engine.makeConnection("[Channel2]","hotcue_2_enabled", function(value, offset) { MyController.hcue_deck2(value, 0x15); });
-engine.makeConnection("[Channel2]","hotcue_3_enabled", function(value, offset) { MyController.hcue_deck2(value, 0x16); });
-engine.makeConnection("[Channel2]","hotcue_4_enabled", function(value, offset) { MyController.hcue_deck2(value, 0x17); });
-engine.makeConnection("[Channel2]","hotcue_5_enabled", function(value, offset) { MyController.hcue_deck2(value, 0x18); });
-engine.makeConnection("[Channel2]","hotcue_6_enabled", function(value, offset) { MyController.hcue_deck2(value, 0x19); });
-engine.makeConnection("[Channel2]","hotcue_7_enabled", function(value, offset) { MyController.hcue_deck2(value, 0x1A); });
-engine.makeConnection("[Channel2]","hotcue_8_enabled", function(value, offset) { MyController.hcue_deck2(value, 0x1B); });
+engine.makeConnection("[Channel2]", "hotcue_1_enabled", function(value) { ReloopBuddy.hotcueLed2(value, 0x14); });
+engine.makeConnection("[Channel2]", "hotcue_2_enabled", function(value) { ReloopBuddy.hotcueLed2(value, 0x15); });
+engine.makeConnection("[Channel2]", "hotcue_3_enabled", function(value) { ReloopBuddy.hotcueLed2(value, 0x16); });
+engine.makeConnection("[Channel2]", "hotcue_4_enabled", function(value) { ReloopBuddy.hotcueLed2(value, 0x17); });
+engine.makeConnection("[Channel2]", "hotcue_5_enabled", function(value) { ReloopBuddy.hotcueLed2(value, 0x18); });
+engine.makeConnection("[Channel2]", "hotcue_6_enabled", function(value) { ReloopBuddy.hotcueLed2(value, 0x19); });
+engine.makeConnection("[Channel2]", "hotcue_7_enabled", function(value) { ReloopBuddy.hotcueLed2(value, 0x1A); });
+engine.makeConnection("[Channel2]", "hotcue_8_enabled", function(value) { ReloopBuddy.hotcueLed2(value, 0x1B); });
 
 
-engine.makeConnection("[Channel1]","play_latched", function(value, offset, group) { MyController.setLED(value, 0x00, "[Channel1]"); });
-engine.makeConnection("[Channel2]","play_latched", function(value, offset, group) { MyController.setLED(value, 0x00, "[Channel2]"); });
+engine.makeConnection("[Channel1]", "play_latched", function(value) { ReloopBuddy.setLED(value, 0x00, "[Channel1]"); });
+engine.makeConnection("[Channel2]", "play_latched", function(value) { ReloopBuddy.setLED(value, 0x00, "[Channel2]"); });
 
-engine.makeConnection("[Channel1]","pfl", function(value, offset, group) { MyController.setLED(value, 0x1B, "[Channel1]"); });
-engine.makeConnection("[Channel2]","pfl", function(value, offset, group) { MyController.setLED(value, 0x1B, "[Channel2]"); });
+engine.makeConnection("[Channel1]", "pfl", function(value) { ReloopBuddy.setLED(value, 0x1B, "[Channel1]"); });
+engine.makeConnection("[Channel2]", "pfl", function(value) { ReloopBuddy.setLED(value, 0x1B, "[Channel2]"); });
 
-engine.makeConnection("[Channel1]","cue_indicator", function(value) { MyController.setLED(value, 0x01, "[Channel1]"); });
-engine.makeConnection("[Channel2]","cue_indicator", function(value) { MyController.setLED(value, 0x01, "[Channel2]"); });
+engine.makeConnection("[Channel1]", "cue_indicator", function(value) { ReloopBuddy.setLED(value, 0x01, "[Channel1]"); });
+engine.makeConnection("[Channel2]", "cue_indicator", function(value) { ReloopBuddy.setLED(value, 0x01, "[Channel2]"); });
 
-engine.makeConnection("[Channel1]","sync_enabled", function(value) { MyController.setLED(value, 0x02, "[Channel1]"); });
-engine.makeConnection("[Channel2]","sync_enabled", function(value) { MyController.setLED(value, 0x02, "[Channel2]"); });
-
-MyController.starsDown = function(midichan, control, value, status, group){
-    MyController.trigger(MyController.lastDeckLoaded, "stars_down");
-};
-MyController.starsUp = function(midichan, control, value, status, group){
-    MyController.trigger(MyController.lastDeckLoaded, "stars_up");
-};
+engine.makeConnection("[Channel1]", "sync_enabled", function(value) { ReloopBuddy.setLED(value, 0x02, "[Channel1]"); });
+engine.makeConnection("[Channel2]", "sync_enabled", function(value) { ReloopBuddy.setLED(value, 0x02, "[Channel2]"); });
 
 // Headphone volume: the full knob range goes from silent to 100 % (unity gain)
-MyController.headGain = function(midichan, control, value, status, group){
+ReloopBuddy.headGain = function(_midichan, _control, value) {
     engine.setValue("[Master]", "headGain", value/127);
 };
 
-MyController.starsDeck = function(midichan, control, value, status, group){
+ReloopBuddy.starsDeck = function(_midichan, _control, value, _status, group) {
 
-    var deck = script.deckFromGroup(group);
-    if (value == 1){
-        MyController.trigger(group, "stars_up");
-    }else if(value==127){
-        MyController.trigger(group, "stars_down");
+    if (value === 1) {
+        ReloopBuddy.trigger(group, "stars_up");
+    } else if (value===127) {
+        ReloopBuddy.trigger(group, "stars_down");
     }
 };
 
-MyController.setColor = function(midichan, control, value, status, group){
-    var deck = script.deckFromGroup(group);
-    var midiID = 0x94 + parseInt(deck-1);
-    for (var i = 0; i < 8; i++) {
-        MyController.padLED(midiID, 0x14 + i, 0x00);    //Pads OFF
-    }
-    if(value == 127){
-        previousMode = MyController.mode[deck-1]; // Only one variable: conflicts if used on both decks at once
-        MyController.mode[deck-1] = MODE_SETCOLOR;
-        MyController.padLED(midiID, 0x14 + 0, RED);
-        MyController.padLED(midiID, 0x14 + 1, GREEN);
-        MyController.padLED(midiID, 0x14 + 2, VIOLET);
-        MyController.padLED(midiID, 0x14 + 3, ORANGE);
+ReloopBuddy.setLED = function(value, offset, group) {
+    const deck = script.deckFromGroup(group);
 
-        MyController.padLED(midiID, 0x14 + 4, BLUE);
-        MyController.padLED(midiID, 0x14 + 6, WHITE);
-        MyController.padLED(midiID, 0x14 + 7, WHITE);
-    }else if(value == 0){
-        MyController.mode[deck-1] = previousMode;
-        MyController.updateDecksAfterModeChange(group);
-    }
-
-};
-
-
-MyController.setLED = function (value, offset, group){
-    var deck = script.deckFromGroup(group);
-
-    var state_full;
-    state_full = value ? 0x7F : 0x00;
+    const ledValue = value ? 0x7F : 0x00;
 
     //send the commands
-    if(deck == 1){
-        midi.sendShortMsg(0x90, offset, state_full);
-    }else if (deck == 2){
-        midi.sendShortMsg(0x91, offset, state_full);
+    if (deck === 1) {
+        midi.sendShortMsg(0x90, offset, ledValue);
+    } else if (deck === 2) {
+        midi.sendShortMsg(0x91, offset, ledValue);
     }
 };
 
-MyController.loadTrack = function(midichan, control, value, status, group){
-    var deck = script.deckFromGroup(group);
-    MyController.padsOff_Deck( deck );
-    MyController.mode[deck-1]= MODE_NORMAL;
-    MyController.updateModeLEDs(deck - 1);
+ReloopBuddy.loadTrack = function(_midichan, _control, _value, _status, group) {
+    const deck = script.deckFromGroup(group);
+    ReloopBuddy.padsOff(deck);
+    ReloopBuddy.mode[deck-1]= MODE_NORMAL;
+    ReloopBuddy.updateModeLEDs(deck - 1);
 
-    engine.setValue(group, "LoadSelectedTrack", 1 );
-    MyController.lastDeckLoaded = group;
+    engine.setValue(group, "LoadSelectedTrack", 1);
+    ReloopBuddy.lastDeckLoaded = group;
 
     // Enable PFL for the deck
     midi.sendShortMsg(0x90 + deck-1, 0x1B, 0x7F);    // Headphone-cue left
 
-    engine.setParameter("[Channel" + deck.toString() +"]", "pfl", 1);
+    engine.setParameter(`[Channel${deck.toString()}]`, "pfl", 1);
 
 };
 
-MyController.previewLoadAndPlay = function(midichan, control, value, status, group){
-    if(value == 127){
-        engine.setValue(group, "LoadSelectedTrackAndPlay", 1);
-    }else{
-        engine.setValue(group, "stop", 1);
-    }
-
-};
-
-MyController.moveVertical = function(midichan, control, value, status, group){
-    var iStepSize = 1;
-    if(control == 0x78){ // Shift+Twist
+ReloopBuddy.moveVertical = function(_midichan, control, value) {
+    let iStepSize = 1;
+    if (control === 0x78) { // Shift+Twist
         iStepSize = 15;
     }
-    if(value == 1){ // Clockwise
+    if (value === 1) { // Clockwise
 
-    }else{
+    } else {
         iStepSize = iStepSize * (-1);
     }
     engine.setValue("[Library]", "MoveVertical", iStepSize);
 };
 
-MyController.toggleMode = function(midichan, control, value, status, group){
-    var index = script.deckFromGroup(group) - 1;
-    if (!MyController.isPress(status, value)) {
+ReloopBuddy.toggleMode = function(_midichan, _control, value, status, group) {
+    const index = script.deckFromGroup(group) - 1;
+    if (!ReloopBuddy.isPress(status, value)) {
         // Released without having selected a mode: a pad can still be pressed
-        if (MyController.modeSelect[index]) {
-            MyController.modeTimer[index] = engine.beginTimer(5000, function() {
-                MyController.modeTimer[index] = 0;
-                MyController.endModeSelect(group);
+        if (ReloopBuddy.modeSelect[index]) {
+            ReloopBuddy.modeTimer[index] = engine.beginTimer(5000, function() {
+                ReloopBuddy.modeTimer[index] = 0;
+                ReloopBuddy.endModeSelect(group);
             }, true);
         }
-    } else if (MyController.modeSelect[index]) {
-        MyController.endModeSelect(group);
+    } else if (ReloopBuddy.modeSelect[index]) {
+        ReloopBuddy.endModeSelect(group);
     } else {
-        MyController.modeSelect[index] = true;
-        MyController.showModes(group);
+        ReloopBuddy.modeSelect[index] = true;
+        ReloopBuddy.showModes(group);
     }
 };
 
-MyController.endModeSelect = function(group) {
-    var index = script.deckFromGroup(group) - 1;
-    if (MyController.modeTimer[index]) {
-        engine.stopTimer(MyController.modeTimer[index]);
-        MyController.modeTimer[index] = 0;
+ReloopBuddy.endModeSelect = function(group) {
+    const index = script.deckFromGroup(group) - 1;
+    if (ReloopBuddy.modeTimer[index]) {
+        engine.stopTimer(ReloopBuddy.modeTimer[index]);
+        ReloopBuddy.modeTimer[index] = 0;
     }
-    MyController.modeSelect[index] = false;
-    MyController.updateModeLEDs(index);
-    MyController.updateDecksAfterModeChange(group);
+    ReloopBuddy.modeSelect[index] = false;
+    ReloopBuddy.updateModeLEDs(index);
+    ReloopBuddy.updateDecksAfterModeChange(group);
 };
 
-MyController.updateDecksAfterModeChange = function(group){
+ReloopBuddy.updateDecksAfterModeChange = function(group) {
     //----Update decks
-    var deck = script.deckFromGroup(group);
-    var mode = MyController.mode[deck-1];
+    const deck = script.deckFromGroup(group);
+    const mode = ReloopBuddy.mode[deck-1];
     if (mode === MODE_AUTOLOOP || mode === MODE_BOUNCELOOP) {
-        MyController.updateLoopPads(group);
+        ReloopBuddy.updateLoopPads(group);
         return;
     }
     if (mode === MODE_TOUCHFX) {
-        MyController.updateTouchPads(deck - 1);
+        ReloopBuddy.updateTouchPads(deck - 1);
         return;
     }
-    var midiID = 0x94 + parseInt(deck-1);
-    var color = GREEN;
-    if(mode == MODE_NORMAL){
+    const midiID = 0x94 + parseInt(deck-1);
+    let color = GREEN;
+    if (mode === MODE_NORMAL) {
         color = WHITE;
-    }else if(mode == MODE_SAMPLER){
+    } else if (mode === MODE_SAMPLER) {
         color = RED;
     }
 
 
-    for (var i = 0; i < 8; i++) {
-        if (MyController.mode[deck-1]==MODE_NORMAL){
-            var x = engine.getValue(group, "hotcue_" + (i+1).toString() + "_enabled");
-            if(x){
-                MyController.padLED(midiID, 0x14 + i, color);
-            }else{
-                MyController.padLED(midiID, 0x14 + i, 0x00);
+    for (let i = 0; i < 8; i++) {
+        if (ReloopBuddy.mode[deck-1]===MODE_NORMAL) {
+            const x = engine.getValue(group, `hotcue_${(i+1).toString()}_enabled`);
+            if (x) {
+                ReloopBuddy.padLED(midiID, 0x14 + i, color);
+            } else {
+                ReloopBuddy.padLED(midiID, 0x14 + i, 0x00);
             }
-        }else if(MyController.mode[deck-1]==MODE_SAMPLER){
-            var x = engine.getValue("[Sampler"+ (i+1).toString()+"]", "track_loaded");
-            if(x==1){
-                var tmpCol = engine.getValue("[Sampler"+ (i+1).toString()+"]", "track_color");
-                if(tmpCol==-1){
-                    MyController.padLED(midiID, 0x14 + i, color);
-                }else{
-                    MyController.padLED(midiID, 0x14 + i, GREEN);
+        } else if (ReloopBuddy.mode[deck-1]===MODE_SAMPLER) {
+            const loaded = engine.getValue(`[Sampler${(i+1).toString()}]`, "track_loaded");
+            if (loaded === 1) {
+                const tmpCol = engine.getValue(`[Sampler${(i+1).toString()}]`, "track_color");
+                if (tmpCol===-1) {
+                    ReloopBuddy.padLED(midiID, 0x14 + i, color);
+                } else {
+                    ReloopBuddy.padLED(midiID, 0x14 + i, GREEN);
                 }
 
-            }else{
-                MyController.padLED(midiID, 0x14 + i, 0x00);
+            } else {
+                ReloopBuddy.padLED(midiID, 0x14 + i, 0x00);
             }
         }
     }
-}
+};
 
 //Control the hot cue leds for deck 1
-MyController.hcue_deck1 = function (value, offset) {
-    var state_full;
-
+ReloopBuddy.hotcueLed1 = function(value, offset) {
     // The pads show something else in the other modes
-    if (MyController.mode[0] !== MODE_NORMAL || MyController.modeSelect[0]) {
+    if (ReloopBuddy.mode[0] !== MODE_NORMAL || ReloopBuddy.modeSelect[0]) {
         return;
     }
-    var col = WHITE;
-    //Check if we want them illuminated or not and set the
-    //relative brightness
-    state_full = value ? col : 0x00;
+    const ledValue = value ? WHITE : 0x00;
 
     //send the commands
-    MyController.padLED(0x94, offset, state_full);
+    ReloopBuddy.padLED(0x94, offset, ledValue);
 };
-
-
 
 //Control the hot cue leds for deck 2
-MyController.hcue_deck2 = function (value, offset) {
-    var state_full;
-
+ReloopBuddy.hotcueLed2 = function(value, offset) {
     // The pads show something else in the other modes
-    if (MyController.mode[1] !== MODE_NORMAL || MyController.modeSelect[1]) {
+    if (ReloopBuddy.mode[1] !== MODE_NORMAL || ReloopBuddy.modeSelect[1]) {
         return;
     }
-    var col = WHITE;
-    //Check if we want them illuminated or not and set the
-    //relative brightness
-    state_full = value ? col : 0x00;
+    const ledValue = value ? WHITE : 0x00;
 
     //send the commands
-    MyController.padLED(0x95, offset, state_full);
-};
-
-MyController.storeMSB_Left = function(midichan, control, value, status, group) {
-    lMSB = value;
-};
-
-MyController.leftRate = function(midichan, control, value, status, group) {
-    tmp = script.midiPitch(value,lMSB, status);
-    tmp = lMSB*127 + value;
-    engine.setValue(group, "rate", (lMSB*127 + value)/1016);
+    ReloopBuddy.padLED(0x95, offset, ledValue);
 };
 
 // "[QuickEffectRack1_[Channel2]]" -> 1
-MyController.filterIndex = function(group) {
+ReloopBuddy.filterIndex = function(group) {
     return script.deckFromGroup(group.slice(18, -1)) - 1;
 };
 
 // FX switch (ON/HOLD): effect of the deck on/off. While it is off, the FILTER
 // and FX PARAM knobs are not audible.
-MyController.fxSwitch = function(midichan, control, value, status, group){
-    var enabled = MyController.isPress(status, value) ? 1 : 0;
-    var saved = MyController.touchSaved[MyController.filterIndex(group)];
+ReloopBuddy.fxSwitch = function(_midichan, _control, value, status, group) {
+    const enabled = ReloopBuddy.isPress(status, value) ? 1 : 0;
+    const saved = ReloopBuddy.touchSaved[ReloopBuddy.filterIndex(group)];
     if (saved) {
         saved.enabled = enabled; // applied when the Touch FX pad is released
     } else {
@@ -412,14 +321,14 @@ MyController.fxSwitch = function(midichan, control, value, status, group){
     }
 };
 
-MyController.moveToLibraryPane = function(midichan, control, value, status, group){
-    if(value == 127){
+ReloopBuddy.moveToLibraryPane = function(_midichan, _control, value) {
+    if (value === 127) {
         //----Left pane
         engine.setValue("[Library]", "MoveFocusBackward", 1);
     }
 };
 
-MyController.isPress = function(status, value) {
+ReloopBuddy.isPress = function(status, value) {
     return (status & 0xF0) === 0x90 && value > 0;
 };
 
@@ -429,28 +338,28 @@ MyController.isPress = function(status, value) {
 // - paused at the cue point: play while held, return on release
 // - PLAY while CUE is held: keep playing after CUE is released (see playpause)
 // cue_cdj does this regardless of the cue mode chosen in Mixxx' preferences.
-MyController.cueButton = function(midichan, control, value, status, group) {
-    engine.setValue(group, "cue_cdj", MyController.isPress(status, value) ? 1 : 0);
+ReloopBuddy.cueButton = function(_midichan, _control, value, status, group) {
+    engine.setValue(group, "cue_cdj", ReloopBuddy.isPress(status, value) ? 1 : 0);
 };
 
 // SYNC like in djay: match tempo and beats with the other deck, press again to
 // switch it off. Mixxx only aligns the beats while quantize is on, so quantize
 // is switched on together with sync and restored afterwards.
-MyController.quantizeBeforeSync = [null, null];
-MyController.syncButton = function(midichan, control, value, status, group) {
-    if (!MyController.isPress(status, value)) {
+ReloopBuddy.quantizeBeforeSync = [null, null];
+ReloopBuddy.syncButton = function(_midichan, _control, value, status, group) {
+    if (!ReloopBuddy.isPress(status, value)) {
         return;
     }
-    var index = script.deckFromGroup(group) - 1;
+    const index = script.deckFromGroup(group) - 1;
     if (engine.getValue(group, "sync_enabled")) {
         engine.setValue(group, "sync_enabled", 0);
-        if (MyController.quantizeBeforeSync[index] !== null) {
-            engine.setValue(group, "quantize", MyController.quantizeBeforeSync[index]);
-            MyController.quantizeBeforeSync[index] = null;
+        if (ReloopBuddy.quantizeBeforeSync[index] !== null) {
+            engine.setValue(group, "quantize", ReloopBuddy.quantizeBeforeSync[index]);
+            ReloopBuddy.quantizeBeforeSync[index] = null;
         }
     } else {
-        if (MyController.quantizeBeforeSync[index] === null) {
-            MyController.quantizeBeforeSync[index] = engine.getValue(group, "quantize");
+        if (ReloopBuddy.quantizeBeforeSync[index] === null) {
+            ReloopBuddy.quantizeBeforeSync[index] = engine.getValue(group, "quantize");
         }
         engine.setValue(group, "quantize", 1);
         // The tempo no longer matches the fader position after syncing: do not
@@ -460,8 +369,8 @@ MyController.syncButton = function(midichan, control, value, status, group) {
     }
 };
 
-MyController.playpause = function(midichan, control, value, status, group) {
-    if (!MyController.isPress(status, value)) {
+ReloopBuddy.playpause = function(_midichan, _control, value, status, group) {
+    if (!ReloopBuddy.isPress(status, value)) {
         return;
     }
     if (!engine.getValue(group, "play")) {
@@ -476,379 +385,347 @@ MyController.playpause = function(midichan, control, value, status, group) {
 };
 
 // SHIFT + jog wheel: move through the track
-MyController.seekSecondsPerTick = 0.1;
-MyController.jogSeek = function(midichan, control, value, status, group) {
-    var duration = engine.getValue(group, "duration");
+ReloopBuddy.seekSecondsPerTick = 0.1;
+ReloopBuddy.jogSeek = function(_midichan, _control, value, _status, group) {
+    const duration = engine.getValue(group, "duration");
     if (!(duration > 0)) {
         return;
     }
-    var ticks = value < 64 ? value : value - 128;
-    var position = engine.getValue(group, "playposition") + ticks * MyController.seekSecondsPerTick / duration;
+    const ticks = value < 64 ? value : value - 128;
+    const position = engine.getValue(group, "playposition") + ticks * ReloopBuddy.seekSecondsPerTick / duration;
     engine.setValue(group, "playposition", Math.max(0, Math.min(1, position)));
 };
 
 // FX SELECT: previous/next filter (quick effect preset) on both decks. The list
 // is the one from Mixxx' preferences (Effects, quick effect presets).
-MyController.fxSelect = function(group, status, value, change) {
-    if (!MyController.isPress(status, value)) {
+ReloopBuddy.fxSelect = function(group, status, value, change) {
+    if (!ReloopBuddy.isPress(status, value)) {
         return;
     }
-    var count = engine.getValue(group, "num_chain_presets");
+    const count = engine.getValue(group, "num_chain_presets");
     if (!(count > 0)) {
         return;
     }
-    var own = MyController.touchSaved[MyController.filterIndex(group)];
-    var current = own ? own.preset : engine.getValue(group, "loaded_chain_preset");
-    var number = (current + change + count) % count;
+    const own = ReloopBuddy.touchSaved[ReloopBuddy.filterIndex(group)];
+    const current = own ? own.preset : engine.getValue(group, "loaded_chain_preset");
+    const number = (current + change + count) % count;
     [1, 2].forEach(function(deck) {
-        var saved = MyController.touchSaved[deck - 1];
+        const saved = ReloopBuddy.touchSaved[deck - 1];
         if (saved) {
             saved.preset = number; // applied when the Touch FX pad is released
         } else {
-            engine.setValue("[QuickEffectRack1_[Channel" + deck + "]]", "loaded_chain_preset", number);
+            engine.setValue(`[QuickEffectRack1_[Channel${deck}]]`, "loaded_chain_preset", number);
         }
     });
 };
-MyController.fxSelectPrev = function(midichan, control, value, status, group) {
-    MyController.fxSelect(group, status, value, -1);
+ReloopBuddy.fxSelectPrev = function(_midichan, _control, value, status, group) {
+    ReloopBuddy.fxSelect(group, status, value, -1);
 };
-MyController.fxSelectNext = function(midichan, control, value, status, group) {
-    MyController.fxSelect(group, status, value, 1);
+ReloopBuddy.fxSelectNext = function(_midichan, _control, value, status, group) {
+    ReloopBuddy.fxSelect(group, status, value, 1);
 };
 
 // FX PARAM knob: strength of the effect on both decks. The FILTER knobs do the
 // same for a single deck.
-MyController.fxParam = function(midichan, control, value, status, group) {
+ReloopBuddy.fxParam = function(_midichan, _control, value) {
     // 64 is the exact center, where the filter is off
-    var strength = value <= 64 ? value / 128 : 0.5 + (value - 64) / 126;
+    const strength = value <= 64 ? value / 128 : 0.5 + (value - 64) / 126;
     [1, 2].forEach(function(deck) {
-        engine.setValue("[QuickEffectRack1_[Channel" + deck + "]]", "super1", strength);
+        engine.setValue(`[QuickEffectRack1_[Channel${deck}]]`, "super1", strength);
     });
 };
 
 // Touch FX: pad 1-8 plays quick effect preset 1-8 of the deck while it is held.
 // The order is the one from Mixxx' preferences, preset 0 is always "---" (none).
 // Afterwards the previous effect, its strength and the FX switch are restored.
-MyController.touchStrength = 0.7;
-MyController.touchSaved = [null, null];
-MyController.touchPad = [0, 0];
+ReloopBuddy.touchStrength = 0.7;
+ReloopBuddy.touchSaved = [null, null];
+ReloopBuddy.touchPad = [0, 0];
 
 // Mixxx ignores jumps of this knob (soft takeover) unless they pass the current
 // value. Going to both ends first makes sure that the new value is always used.
-MyController.forceStrength = function(filter, strength) {
+ReloopBuddy.forceStrength = function(filter, strength) {
     [0, 1, 0, 1, strength].forEach(function(value) {
         engine.setValue(filter, "super1", value);
     });
 };
 
-MyController.touchStart = function(index, pad) {
-    var filter = "[QuickEffectRack1_[Channel" + (index + 1) + "]]";
+ReloopBuddy.touchStart = function(index, pad) {
+    const filter = `[QuickEffectRack1_[Channel${index + 1}]]`;
     if (pad >= engine.getValue(filter, "num_chain_presets")) {
         return;
     }
-    if (!MyController.touchSaved[index]) {
-        MyController.touchSaved[index] = {
+    if (!ReloopBuddy.touchSaved[index]) {
+        ReloopBuddy.touchSaved[index] = {
             // -1: the effect is not in the list and cannot be restored
             preset: Math.max(0, engine.getValue(filter, "loaded_chain_preset")),
             strength: engine.getValue(filter, "super1"),
             enabled: engine.getValue(filter, "enabled")
         };
     }
-    MyController.touchPad[index] = pad;
+    ReloopBuddy.touchPad[index] = pad;
     engine.setValue(filter, "loaded_chain_preset", pad);
-    MyController.forceStrength(filter, MyController.touchStrength);
+    ReloopBuddy.forceStrength(filter, ReloopBuddy.touchStrength);
     engine.setValue(filter, "enabled", 1);
-    MyController.updateTouchPads(index);
+    ReloopBuddy.updateTouchPads(index);
 };
 
-MyController.touchEnd = function(index, pad) {
-    var saved = MyController.touchSaved[index];
+ReloopBuddy.touchEnd = function(index, pad) {
+    const saved = ReloopBuddy.touchSaved[index];
     // Another pad may have taken over in the meantime
-    if (!saved || MyController.touchPad[index] !== pad) {
+    if (!saved || ReloopBuddy.touchPad[index] !== pad) {
         return;
     }
-    var filter = "[QuickEffectRack1_[Channel" + (index + 1) + "]]";
-    MyController.touchSaved[index] = null;
-    MyController.touchPad[index] = 0;
+    const filter = `[QuickEffectRack1_[Channel${index + 1}]]`;
+    ReloopBuddy.touchSaved[index] = null;
+    ReloopBuddy.touchPad[index] = 0;
     engine.setValue(filter, "enabled", saved.enabled);
     engine.setValue(filter, "loaded_chain_preset", saved.preset);
-    MyController.forceStrength(filter, saved.strength);
-    MyController.updateTouchPads(index);
+    ReloopBuddy.forceStrength(filter, saved.strength);
+    ReloopBuddy.updateTouchPads(index);
 };
 
 // Pads with an effect are pink, the active one is green
-MyController.updateTouchPads = function(index) {
-    if (MyController.modeSelect[index] || MyController.mode[index] !== MODE_TOUCHFX) {
+ReloopBuddy.updateTouchPads = function(index) {
+    if (ReloopBuddy.modeSelect[index] || ReloopBuddy.mode[index] !== MODE_TOUCHFX) {
         return;
     }
-    var count = engine.getValue("[QuickEffectRack1_[Channel" + (index + 1) + "]]", "num_chain_presets");
-    for (var pad = 1; pad <= 8; pad++) {
-        var color = pad === MyController.touchPad[index] ? GREEN : (pad < count ? PINK : 0x00);
-        MyController.padLED(0x94 + index, 0x13 + pad, color);
+    const count = engine.getValue(`[QuickEffectRack1_[Channel${index + 1}]]`, "num_chain_presets");
+    for (let pad = 1; pad <= 8; pad++) {
+        const color = pad === ReloopBuddy.touchPad[index] ? GREEN : (pad < count ? PINK : 0x00);
+        ReloopBuddy.padLED(0x94 + index, 0x13 + pad, color);
     }
 };
 
 // Pad modes like in djay: hold MODE and press a pad, or press MODE and then a pad.
 // Pressing MODE again or waiting 5 seconds after its release cancels it.
 // Not implemented: 5 Slicer. Not possible in Mixxx: 7 Neural Mix, 8 Looper
-MyController.padModes = {1: MODE_NORMAL, 2: MODE_AUTOLOOP, 3: MODE_TOUCHFX, 4: MODE_SAMPLER, 6: MODE_BOUNCELOOP};
-MyController.loopSizes = [0.0625, 0.125, 0.25, 0.5, 1, 2, 4, 8];
-MyController.loopSizesShift = [0.25, 0.5, 1, 2, 4, 8, 16, 32];
+ReloopBuddy.padModes = {1: MODE_NORMAL, 2: MODE_AUTOLOOP, 3: MODE_TOUCHFX, 4: MODE_SAMPLER, 6: MODE_BOUNCELOOP};
+ReloopBuddy.loopSizes = [0.0625, 0.125, 0.25, 0.5, 1, 2, 4, 8];
+ReloopBuddy.loopSizesShift = [0.25, 0.5, 1, 2, 4, 8, 16, 32];
 // While MODE is held the pads send (and light up with) other notes: note -> pad.
 // Pads 2-8 were read from a MIDI log, pad 1 is taken from the related Reloop Ready.
-MyController.modeNotes = {0x00: 1, 0x11: 2, 0x02: 3, 0x0B: 4, 0x0F: 5, 0x09: 6, 0x08: 7, 0x12: 8};
-MyController.modePad = function(midichan, control, value, status, group) {
-    if (!MyController.isPress(status, value)) {
+ReloopBuddy.modeNotes = {0x00: 1, 0x11: 2, 0x02: 3, 0x0B: 4, 0x0F: 5, 0x09: 6, 0x08: 7, 0x12: 8};
+ReloopBuddy.modePad = function(_midichan, control, value, status, group) {
+    if (!ReloopBuddy.isPress(status, value)) {
         return;
     }
-    var pad = MyController.modeNotes[control];
-    console.log("MODE + pad: note " + control + " is pad " + (pad || "unknown"));
-    if (MyController.padModes[pad]) {
-        MyController.mode[script.deckFromGroup(group) - 1] = MyController.padModes[pad];
-        MyController.endModeSelect(group);
+    const pad = ReloopBuddy.modeNotes[control];
+    if (ReloopBuddy.padModes[pad]) {
+        ReloopBuddy.mode[script.deckFromGroup(group) - 1] = ReloopBuddy.padModes[pad];
+        ReloopBuddy.endModeSelect(group);
     }
 };
-MyController.modeSelect = [false, false];
-MyController.modeTimer = [0, 0];
-MyController.padRelease = [{}, {}]; // what to do when a held pad is released
+ReloopBuddy.modeSelect = [false, false];
+ReloopBuddy.modeTimer = [0, 0];
+ReloopBuddy.padRelease = [{}, {}]; // what to do when a held pad is released
 
 // Returns true if the event is completely handled here
-MyController.padEvent = function(group, pad, shifted, pressed) {
-    var index = script.deckFromGroup(group) - 1;
+ReloopBuddy.padEvent = function(group, pad, shifted, pressed) {
+    const index = script.deckFromGroup(group) - 1;
     if (!pressed) {
         // SHIFT or the mode may have changed since the pad was pressed
-        var release = MyController.padRelease[index][pad];
-        delete MyController.padRelease[index][pad];
+        const release = ReloopBuddy.padRelease[index][pad];
+        delete ReloopBuddy.padRelease[index][pad];
         if (release) {
             release();
             return true;
         }
         return false;
     }
-    if (MyController.modeSelect[index]) {
-        if (MyController.padModes[pad]) {
-            MyController.mode[index] = MyController.padModes[pad];
-            MyController.endModeSelect(group);
+    if (ReloopBuddy.modeSelect[index]) {
+        if (ReloopBuddy.padModes[pad]) {
+            ReloopBuddy.mode[index] = ReloopBuddy.padModes[pad];
+            ReloopBuddy.endModeSelect(group);
         }
-        MyController.padRelease[index][pad] = function() {};
+        ReloopBuddy.padRelease[index][pad] = function() {};
         return true;
     }
-    var size = (shifted ? MyController.loopSizesShift : MyController.loopSizes)[pad - 1];
-    if (MyController.mode[index] === MODE_AUTOLOOP) {
-        MyController.trigger(group, "beatloop_" + size + "_toggle");
-        MyController.padRelease[index][pad] = function() {};
+    const size = (shifted ? ReloopBuddy.loopSizesShift : ReloopBuddy.loopSizes)[pad - 1];
+    if (ReloopBuddy.mode[index] === MODE_AUTOLOOP) {
+        ReloopBuddy.trigger(group, `beatloop_${size}_toggle`);
+        ReloopBuddy.padRelease[index][pad] = function() {};
         return true;
     }
-    if (MyController.mode[index] === MODE_BOUNCELOOP) {
-        var key = "beatlooproll_" + size + "_activate";
+    if (ReloopBuddy.mode[index] === MODE_BOUNCELOOP) {
+        const key = `beatlooproll_${size}_activate`;
         engine.setValue(group, key, 1);
-        MyController.padRelease[index][pad] = function() {
+        ReloopBuddy.padRelease[index][pad] = function() {
             engine.setValue(group, key, 0);
         };
         return true;
     }
-    if (MyController.mode[index] === MODE_TOUCHFX) {
-        MyController.touchStart(index, pad);
-        MyController.padRelease[index][pad] = function() {
-            MyController.touchEnd(index, pad);
+    if (ReloopBuddy.mode[index] === MODE_TOUCHFX) {
+        ReloopBuddy.touchStart(index, pad);
+        ReloopBuddy.padRelease[index][pad] = function() {
+            ReloopBuddy.touchEnd(index, pad);
         };
         return true;
     }
-    if (MyController.mode[index] === MODE_SAMPLER && shifted) {
-        MyController.trigger("[Sampler" + pad + "]", "stop");
-        MyController.padRelease[index][pad] = function() {};
+    if (ReloopBuddy.mode[index] === MODE_SAMPLER && shifted) {
+        ReloopBuddy.trigger(`[Sampler${pad}]`, "stop");
+        ReloopBuddy.padRelease[index][pad] = function() {};
         return true;
     }
     return false;
 };
 
 // Selectable modes are white, the active one is green
-MyController.modeColor = function(index, pad) {
-    var mode = MyController.padModes[pad];
-    return !mode ? 0x00 : (mode === MyController.mode[index] ? GREEN : WHITE);
+ReloopBuddy.modeColor = function(index, pad) {
+    const mode = ReloopBuddy.padModes[pad];
+    return !mode ? 0x00 : (mode === ReloopBuddy.mode[index] ? GREEN : WHITE);
 };
 
 // The LEDs that the Buddy shows by itself while MODE is held
-MyController.updateModeLEDs = function(index) {
-    Object.keys(MyController.modeNotes).forEach(function(note) {
-        midi.sendShortMsg(0x94 + index, Number(note), MyController.modeColor(index, MyController.modeNotes[note]));
+ReloopBuddy.updateModeLEDs = function(index) {
+    Object.keys(ReloopBuddy.modeNotes).forEach(function(note) {
+        midi.sendShortMsg(0x94 + index, Number(note), ReloopBuddy.modeColor(index, ReloopBuddy.modeNotes[note]));
     });
 };
 
 // After pressing MODE: show the selectable modes on the normal pads, too
-MyController.showModes = function(group) {
-    var index = script.deckFromGroup(group) - 1;
-    for (var pad = 1; pad <= 8; pad++) {
-        MyController.padLED(0x94 + index, 0x13 + pad, MyController.modeColor(index, pad));
+ReloopBuddy.showModes = function(group) {
+    const index = script.deckFromGroup(group) - 1;
+    for (let pad = 1; pad <= 8; pad++) {
+        ReloopBuddy.padLED(0x94 + index, 0x13 + pad, ReloopBuddy.modeColor(index, pad));
     }
-    MyController.updateModeLEDs(index);
+    ReloopBuddy.updateModeLEDs(index);
 };
 
 // Loop pads light up while a loop of their size is active
-MyController.updateLoopPads = function(group) {
-    var index = script.deckFromGroup(group) - 1;
-    var mode = MyController.mode[index];
-    if (MyController.modeSelect[index] || (mode !== MODE_AUTOLOOP && mode !== MODE_BOUNCELOOP)) {
+ReloopBuddy.updateLoopPads = function(group) {
+    const index = script.deckFromGroup(group) - 1;
+    const mode = ReloopBuddy.mode[index];
+    if (ReloopBuddy.modeSelect[index] || (mode !== MODE_AUTOLOOP && mode !== MODE_BOUNCELOOP)) {
         return;
     }
-    var show = function(size, note) {
-        var active = engine.getValue(group, "beatloop_" + size + "_enabled");
+    const show = function(size, note) {
+        const active = engine.getValue(group, `beatloop_${size}_enabled`);
         midi.sendShortMsg(0x94 + index, note, active ? GREEN : (mode === MODE_AUTOLOOP ? BLUE : ORANGE));
     };
-    for (var i = 0; i < 8; i++) {
-        show(MyController.loopSizes[i], 0x14 + i);
-        show(MyController.loopSizesShift[i], 0x1C + i);
+    for (let i = 0; i < 8; i++) {
+        show(ReloopBuddy.loopSizes[i], 0x14 + i);
+        show(ReloopBuddy.loopSizesShift[i], 0x1C + i);
     }
 };
 ["[Channel1]", "[Channel2]"].forEach(function(group) {
-    MyController.loopSizes.concat([16, 32]).forEach(function(size) {
-        engine.makeConnection(group, "beatloop_" + size + "_enabled", function() {
-            MyController.updateLoopPads(group);
+    ReloopBuddy.loopSizes.concat([16, 32]).forEach(function(size) {
+        engine.makeConnection(group, `beatloop_${size}_enabled`, function() {
+            ReloopBuddy.updateLoopPads(group);
         });
     });
 });
 
 /* Empty pad: set the hot cue. Otherwise jump there and keep playing, a short press is enough */
-MyController.hotcue_1 = function(midichan, control, value, status, group) {
-   this._hotcue_playstop(midichan, value, group, 1);
+ReloopBuddy.hotcue1 = function(midichan, _control, value, _status, group) {
+    this.handleHotcue(midichan, value, group, 1);
 };
 
-MyController.hotcue_2 = function(midichan, control, value, status, group) {
-    this._hotcue_playstop(midichan, value, group, 2);
- };
+ReloopBuddy.hotcue2 = function(midichan, _control, value, _status, group) {
+    this.handleHotcue(midichan, value, group, 2);
+};
 
- MyController.hotcue_3 = function(midichan, control, value, status, group) {
-    this._hotcue_playstop(midichan, value, group, 3);
- };
+ReloopBuddy.hotcue3 = function(midichan, _control, value, _status, group) {
+    this.handleHotcue(midichan, value, group, 3);
+};
 
- MyController.hotcue_4 = function(midichan, control, value, status, group) {
-    this._hotcue_playstop(midichan, value, group, 4);
- };
+ReloopBuddy.hotcue4 = function(midichan, _control, value, _status, group) {
+    this.handleHotcue(midichan, value, group, 4);
+};
 
- MyController.hotcue_5 = function(midichan, control, value, status, group) {
-    this._hotcue_playstop(midichan, value, group, 5);
- };
+ReloopBuddy.hotcue5 = function(midichan, _control, value, _status, group) {
+    this.handleHotcue(midichan, value, group, 5);
+};
 
- MyController.hotcue_6 = function(midichan, control, value, status, group) {
-    this._hotcue_playstop(midichan, value, group, 6);
- };
+ReloopBuddy.hotcue6 = function(midichan, _control, value, _status, group) {
+    this.handleHotcue(midichan, value, group, 6);
+};
 
- MyController.hotcue_7 = function(midichan, control, value, status, group) {
-    this._hotcue_playstop(midichan, value, group, 7);
- };
+ReloopBuddy.hotcue7 = function(midichan, _control, value, _status, group) {
+    this.handleHotcue(midichan, value, group, 7);
+};
 
- MyController.hotcue_8 = function(midichan, control, value, status, group) {
-    this._hotcue_playstop(midichan, value, group, 8);
- };
+ReloopBuddy.hotcue8 = function(midichan, _control, value, _status, group) {
+    this.handleHotcue(midichan, value, group, 8);
+};
 
- /* SHIFT + pad: clear the hot cue */
- MyController.hotcue_setclear_1 = function(midichan, control, value, status, group) {
-    this._hotcue_setclear(value, group, 1);
- };
+/* SHIFT + pad: clear the hot cue */
+ReloopBuddy.hotcueClear1 = function(_midichan, _control, value, _status, group) {
+    this.handleHotcueClear(value, group, 1);
+};
 
- MyController.hotcue_setclear_2 = function(midichan, control, value, status, group) {
-    this._hotcue_setclear(value, group, 2);
- };
+ReloopBuddy.hotcueClear2 = function(_midichan, _control, value, _status, group) {
+    this.handleHotcueClear(value, group, 2);
+};
 
- MyController.hotcue_setclear_3 = function(midichan, control, value, status, group) {
-    this._hotcue_setclear(value, group, 3);
- };
+ReloopBuddy.hotcueClear3 = function(_midichan, _control, value, _status, group) {
+    this.handleHotcueClear(value, group, 3);
+};
 
- MyController.hotcue_setclear_4 = function(midichan, control, value, status, group) {
-    this._hotcue_setclear(value, group, 4);
- };
+ReloopBuddy.hotcueClear4 = function(_midichan, _control, value, _status, group) {
+    this.handleHotcueClear(value, group, 4);
+};
 
- MyController.hotcue_setclear_5 = function(midichan, control, value, status, group) {
-    this._hotcue_setclear(value, group, 5);
- };
+ReloopBuddy.hotcueClear5 = function(_midichan, _control, value, _status, group) {
+    this.handleHotcueClear(value, group, 5);
+};
 
- MyController.hotcue_setclear_6 = function(midichan, control, value, status, group) {
-    this._hotcue_setclear(value, group, 6);
- };
+ReloopBuddy.hotcueClear6 = function(_midichan, _control, value, _status, group) {
+    this.handleHotcueClear(value, group, 6);
+};
 
- MyController.hotcue_setclear_7 = function(midichan, control, value, status, group) {
-    this._hotcue_setclear(value, group, 7);
- };
+ReloopBuddy.hotcueClear7 = function(_midichan, _control, value, _status, group) {
+    this.handleHotcueClear(value, group, 7);
+};
 
- MyController.hotcue_setclear_8 = function(midichan, control, value, status, group) {
-    this._hotcue_setclear(value, group, 8);
- };
+ReloopBuddy.hotcueClear8 = function(_midichan, _control, value, _status, group) {
+    this.handleHotcueClear(value, group, 8);
+};
 
- MyController._hotcue_setclear = function(value, group, hotcue){
-    if (MyController.padEvent(group, hotcue, true, value == 127)) {
+ReloopBuddy.handleHotcueClear = function(value, group, hotcue) {
+    if (ReloopBuddy.padEvent(group, hotcue, true, value === 127)) {
         return;
     }
-    if(value == 127){
-        MyController.trigger(group, "hotcue_" + hotcue + "_clear");
+    if (value === 127) {
+        ReloopBuddy.trigger(group, `hotcue_${hotcue}_clear`);
     }
- };
+};
 
 
-MyController._hotcue_playstop = function(midichan, value, group, hotcue){
-    if (MyController.padEvent(group, hotcue, false, value == 127)) {
+ReloopBuddy.handleHotcue = function(midichan, value, group, hotcue) {
+    if (ReloopBuddy.padEvent(group, hotcue, false, value === 127)) {
         return;
     }
-    var tmpOrientation;
-    var tmpVolume;
+    let tmpOrientation;
+    let tmpVolume;
 
-    var deck = script.deckFromGroup(group);
-    var tmpMode = MyController.mode[deck-1];
+    const deck = script.deckFromGroup(group);
+    const tmpMode = ReloopBuddy.mode[deck-1];
 
-    if(midichan == 4){
+    if (midichan === 4) {
         // Left
         tmpOrientation = 0;
-        tmpVolume = engine.getParameter("[Channel1]","volume");
-    }else if(midichan == 5){
+        tmpVolume = engine.getParameter("[Channel1]", "volume");
+    } else if (midichan === 5) {
         // Right
         tmpOrientation = 2;
-        tmpVolume = engine.getParameter("[Channel2]","volume");
+        tmpVolume = engine.getParameter("[Channel2]", "volume");
     }
 
 
-    if(tmpMode == MODE_NORMAL){
-        if (value == 127) {
-            var exists = engine.getValue(group, "hotcue_" + hotcue + "_enabled");
-            MyController.trigger(group, "hotcue_" + hotcue + (exists ? "_gotoandplay" : "_set"));
+    if (tmpMode === MODE_NORMAL) {
+        if (value === 127) {
+            const exists = engine.getValue(group, `hotcue_${hotcue}_enabled`);
+            ReloopBuddy.trigger(group, `hotcue_${hotcue}${exists ? "_gotoandplay" : "_set"}`);
         }
-    }else if(tmpMode == MODE_SAMPLER){
+    } else if (tmpMode === MODE_SAMPLER) {
         // Both Decks can play samples. When played the sampler's volume is
         // set according to the deck's volume and the sampler's orientation is adjusted
         // to the left or to the right.
-        if(value == 127){
-            engine.setParameter("[Sampler"+ hotcue +"]", "orientation", tmpOrientation);
-            engine.setParameter("[Sampler"+ hotcue +"]", "volume", tmpVolume);
-            MyController.trigger("[Sampler" + hotcue + "]", "start_play");
-        }
-
-    }else if(tmpMode == MODE_SETCOLOR){
-        if(value ==127){
-            if(hotcue == 1){
-                //RED
-                engine.setParameter(group, "track_color", 0xFF0000);
-            }else if(hotcue == 2){
-                //GREEN
-                engine.setParameter(group, "track_color", 0x00FF00);
-            }else if(hotcue == 3){
-                //PINK
-                engine.setParameter(group, "track_color", 0xFF00FF);
-            }else if(hotcue == 4){
-                //ORANGE
-                engine.setParameter(group, "track_color", 0xFF9900);
-            }else if(hotcue == 5){
-                //BLUE
-                engine.setParameter(group, "track_color", 0x0000FF);
-            }else if(hotcue == 6){
-                //NO COLOR
-                engine.setParameter(group, "track_color", -1);
-            }else if(hotcue == 7){
-                //Previous color
-                engine.setParameter("[Library]", "track_color_prev", 1);
-            }else if(hotcue == 8){
-                //Next color
-                engine.setParameter("[Library]", "track_color_next", 1);
-            }
-
-
+        if (value === 127) {
+            engine.setParameter(`[Sampler${hotcue}]`, "orientation", tmpOrientation);
+            engine.setParameter(`[Sampler${hotcue}]`, "volume", tmpVolume);
+            ReloopBuddy.trigger(`[Sampler${hotcue}]`, "start_play");
         }
     }
 
@@ -859,67 +736,66 @@ MyController._hotcue_playstop = function(midichan, value, group, hotcue){
 
 
 // Pitch slider rate change, MSB (Most significant bits in 14bit mode, or directly the value in 7bit)
-MyController.deckRateMsb = function(midichan, control, value, status, group) {
+ReloopBuddy.deckRateMsb = function(_midichan, _control, value, _status, group) {
 
-    var deck = script.deckFromGroup(group);
+    const deck = script.deckFromGroup(group);
     //Calculating this always, or else the first time will not work
     //(which is precisely when the controller reports the initial positions)
-    MyController.pitchMsbValue[deck - 1] = value;
+    ReloopBuddy.pitchMsbValue[deck - 1] = value;
 };
 
 // Pitch slider rate change, LSB (Least significant bits in 14bit mode, not called in 7bit)
-MyController.deckRateLsb = function(midichan, control, value, status, group) {
-        var deck = script.deckFromGroup(group);
-        var msbval = MyController.pitchMsbValue[deck - 1];
-        var xvalue = (msbval << 7) | value;
-        var xrate = (512-xvalue) / 512;
-        engine.setValue(group, "rate", xrate);
+ReloopBuddy.deckRateLsb = function(_midichan, _control, value, _status, group) {
+    const deck = script.deckFromGroup(group);
+    const msbval = ReloopBuddy.pitchMsbValue[deck - 1];
+    const xvalue = (msbval << 7) | value;
+    const xrate = (512-xvalue) / 512;
+    engine.setValue(group, "rate", xrate);
 };
 
-MyController.toggleLoop = function(midichan, control, value, status, group){
-    var deck = script.deckFromGroup(group);
+ReloopBuddy.toggleLoop = function(_midichan, _control, value, _status, group) {
+    const deck = script.deckFromGroup(group);
 
-    var loopActive = engine.getValue(group, "loop_enabled");
+    const loopActive = engine.getValue(group, "loop_enabled");
 
     //---Maybe 'someone' changed 'something' via the GUI
-    MyController.loopState[deck -1]= loopActive;
+    ReloopBuddy.loopState[deck -1]= loopActive;
 
-   if(value == 127){
-        if(MyController.loopState[deck -1]==STATE_INACTIVE){
-            MyController.loopState[deck -1] = STATE_ACTIVE;
-            MyController.trigger(group, "beatloop_activate");
-        }else if(MyController.loopState[deck -1]==STATE_ACTIVE){
-            MyController.loopState[deck -1] = STATE_INACTIVE;
-            MyController.trigger(group, "loop_exit");
+    if (value === 127) {
+        if (ReloopBuddy.loopState[deck -1]===STATE_INACTIVE) {
+            ReloopBuddy.loopState[deck -1] = STATE_ACTIVE;
+            ReloopBuddy.trigger(group, "beatloop_activate");
+        } else if (ReloopBuddy.loopState[deck -1]===STATE_ACTIVE) {
+            ReloopBuddy.loopState[deck -1] = STATE_INACTIVE;
+            ReloopBuddy.trigger(group, "loop_exit");
         }
     }
 };
 
-MyController.setLoopsize = function(midichan, control, value, status, group){
-    var deck = script.deckFromGroup(group);
+ReloopBuddy.setLoopsize = function(_midichan, _control, value, _status, group) {
 
-    if(value == 127){ //CounterClockWise
-        MyController.trigger(group, "loop_halve");
-    }else{
-        MyController.trigger(group, "loop_double");
+    if (value === 127) { //CounterClockWise
+        ReloopBuddy.trigger(group, "loop_halve");
+    } else {
+        ReloopBuddy.trigger(group, "loop_double");
     }
 };
 
-MyController.wheelTouchA = function (midichan, control, value, status, group) {
-    var deck = script.deckFromGroup(group);
-    if(value > 0){
-        var alpha = 1.0/8;
-        var beta = alpha/32;
+ReloopBuddy.wheelTouchA = function(_midichan, _control, value, _status, group) {
+    const deck = script.deckFromGroup(group);
+    if (value > 0) {
+        const alpha = 1.0/8;
+        const beta = alpha/32;
         engine.scratchEnable(deck, 360, 33+1/3, alpha, beta);
-    }else{
+    } else {
         engine.scratchDisable(deck);
     }
 };
 
-MyController.scratchWheelA = function (midichan, control, value, status, group) {
-    var deck = script.deckFromGroup(group);
+ReloopBuddy.scratchWheelA = function(_midichan, _control, value, _status, group) {
+    const deck = script.deckFromGroup(group);
 
-    var newValue;
+    let newValue;
     if (value < 64) {
         newValue = value;
     } else {
@@ -928,27 +804,27 @@ MyController.scratchWheelA = function (midichan, control, value, status, group) 
 
     if (engine.isScratching(deck)) {
         engine.scratchTick(deck, newValue); // Scratch!
-    }else{
-        engine.setValue(group, 'jog', newValue); // Pitch bend
+    } else {
+        engine.setValue(group, "jog", newValue); // Pitch bend
     }
 };
 
 
-MyController.wheelTouchB = function (midichan, control, value, status, group) {
-    var deck = script.deckFromGroup(group);
-    if(value > 0){
-        var alpha = 1.0/8;
-        var beta = alpha/32;
+ReloopBuddy.wheelTouchB = function(_midichan, _control, value, _status, group) {
+    const deck = script.deckFromGroup(group);
+    if (value > 0) {
+        const alpha = 1.0/8;
+        const beta = alpha/32;
         engine.scratchEnable(deck, 360, 33+1/3, alpha, beta);
-    }else{
+    } else {
         engine.scratchDisable(deck);
     }
 };
 
-MyController.scratchWheelB = function (midichan, control, value, status, group) {
-    var deck = script.deckFromGroup(group);
+ReloopBuddy.scratchWheelB = function(_midichan, _control, value, _status, group) {
+    const deck = script.deckFromGroup(group);
 
-    var newValue;
+    let newValue;
     if (value < 64) {
         newValue = value;
     } else {
@@ -957,12 +833,12 @@ MyController.scratchWheelB = function (midichan, control, value, status, group) 
 
     if (engine.isScratching(deck)) {
         engine.scratchTick(deck, newValue); // Scratch!
-    }else{
-        engine.setValue(group, 'jog', newValue); // Pitch bend
+    } else {
+        engine.setValue(group, "jog", newValue); // Pitch bend
     }
 };
 
-MyController.addAutoDJ = function (midichan, control, value, status, group) {
+ReloopBuddy.addAutoDJ = function(_midichan, _control, value) {
     if (value > 64) {
         engine.setValue("[Library]", "AutoDjAddBottom", 1);
     }
