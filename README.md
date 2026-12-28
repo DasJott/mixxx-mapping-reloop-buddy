@@ -26,10 +26,20 @@ by Andymann ("Crocodile Andy"). See [Credits](#credits).
 
 When updating, always replace both files and restart Mixxx.
 
-### Installing with Task (Linux)
+### Installing with Task or Make (Linux)
 
-If you have cloned this repository and have [Task](https://taskfile.dev)
-installed, `task install` copies both files to `~/.mixxx/controllers`.
+If you have cloned this repository, [Task](https://taskfile.dev) or `make` can
+copy both files to `~/.mixxx/controllers` for you:
+
+```sh
+task install
+# or
+make install
+```
+
+Both also offer `pack`, which puts the two files into
+`reloop_mixxx_mapping.7z` (requires `7z`), and `clean`, which deletes that
+archive.
 
 **Flatpak:** this only works if Mixxx has access to your home folder, which you
 can grant with [Flatseal](https://flathub.org/apps/com.github.tchx84.Flatseal).
