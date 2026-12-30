@@ -5,6 +5,7 @@
     <author>Crocodile Andy, DasJott</author>
     <description>Mapping for the Reloop Buddy, behaving like in Algoriddim djay where possible</description>
     <manual>reloop_buddy</manual>
+    <forums>https://mixxx.discourse.group/t/mapping-for-reloop-buddy/23258</forums>
   </info>
   <controller id="Reloop">
     <scriptfiles>
@@ -1593,12 +1594,22 @@
       </control>
       <control>
         <group>[Master]</group>
-        <key>ReloopBuddy.headGain</key>
+        <key>gain</key>
+        <description>main volume</description>
+        <status>0xBE</status>
+        <midino>0x0A</midino>
+        <options>
+          <normal/>
+        </options>
+      </control>
+      <control>
+        <group>[Master]</group>
+        <key>headGain</key>
         <description>headphone volume</description>
         <status>0xBE</status>
         <midino>0x0C</midino>
         <options>
-          <script-binding/>
+          <normal/>
         </options>
       </control>
       <control>

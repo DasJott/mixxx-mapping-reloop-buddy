@@ -89,6 +89,9 @@ and press the pad within 5 seconds. Loading a track switches back to hot cues.
 | FX SELECT | Previous/next effect for both decks |
 | FX PARAM | Strength of the effect on both decks |
 | FX switch | ON: effect stays on, HOLD: effect is on while held (one switch per deck) |
+| Main volume | Main output gain, unity gain in the center position |
+| Headphone volume | Headphone gain, unity gain in the center position |
+| Headphone mix | Balance between cue and main signal in the headphones |
 
 The effects are Mixxx' **quick effects**. FILTER and FX PARAM can only be heard
 while the FX switch is on or a Touch FX pad is held.

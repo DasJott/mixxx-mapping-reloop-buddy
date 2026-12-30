@@ -52,7 +52,7 @@ ReloopBuddy.trigger = function(group, key) {
     engine.setValue(group, key, 0);
 };
 
-ReloopBuddy.version = "2026-12-28.3";
+ReloopBuddy.version = "2026-12-30.1";
 ReloopBuddy.init = function() {
     console.log(`Reloop Buddy mapping version ${ReloopBuddy.version}`);
 
@@ -148,11 +148,6 @@ engine.makeConnection("[Channel2]", "cue_indicator", function(value) { ReloopBud
 
 engine.makeConnection("[Channel1]", "sync_enabled", function(value) { ReloopBuddy.setLED(value, 0x02, "[Channel1]"); });
 engine.makeConnection("[Channel2]", "sync_enabled", function(value) { ReloopBuddy.setLED(value, 0x02, "[Channel2]"); });
-
-// Headphone volume: the full knob range goes from silent to 100 % (unity gain)
-ReloopBuddy.headGain = function(_midichan, _control, value) {
-    engine.setValue("[Master]", "headGain", value/127);
-};
 
 ReloopBuddy.starsDeck = function(_midichan, _control, value, _status, group) {
 
